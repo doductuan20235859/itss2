@@ -1,0 +1,162 @@
+[
+  {"id":"MOCK-01","profile":"Sinh viên đi xe số hằng ngày, kiến thức về xe còn ít","answers":[
+    "Mình hiểu đây là sổ tay giúp tra dấu hiệu xe và đọc kinh nghiệm của người khác. Phần nguyên nhân chỉ để tham khảo, không kết luận xe mình hỏng gì.",
+    "Mình chấm 8/10 vì tìm theo triệu chứng dễ hơn tự nghĩ tên linh kiện. Mình còn muốn biết ai đã kiểm tra nội dung kỹ thuật trước khi tin hơn.",
+    "Khi xe khó đề trước giờ học, mình sẽ tra dấu hiệu và ghi lại thời điểm xuất hiện. Nếu có cảnh báo nguy hiểm thì mình dừng dùng xe thay vì thử tiếp.",
+    "Tra triệu chứng là quan trọng nhất. Mình thường chỉ biết xe có biểu hiện lạ, chưa biết gọi bộ phận nào để tìm thông tin.",
+    "Mình muốn có nguồn và ngày kiểm tra cho từng bài. Nhìn thấy thông tin đó thì mình sẽ dễ phân biệt kiến thức đã rà soát với nội dung mẫu.",
+    "So với tự tìm trên Google, cách chia theo triệu chứng dễ theo dõi hơn. Mình vẫn phải mở tài liệu của đúng dòng xe khi cần thông số cụ thể."
+  ]},
+  {"id":"MOCK-02","profile":"Sinh viên dùng xe tay ga, ít kinh nghiệm trao đổi về sửa chữa","answers":[
+    "Theo mình đây là chỗ tìm hiểu tình trạng xe trước khi trao đổi với thợ. Mình thấy có thư viện và chuyện trải nghiệm, không thấy chức năng đặt lịch sửa.",
+    "Khoảng 8/10. Mình thích các câu hỏi có thể mang theo khi kiểm tra xe, vì bình thường nghe tên linh kiện là không biết nên hỏi tiếp thế nào.",
+    "Mình sẽ mở trước khi đưa xe đi kiểm tra, nhất là khi được đề xuất thay một bộ phận. Mình muốn chuẩn bị câu hỏi để hiểu lý do thay.",
+    "Sổ tay câu hỏi cho thợ hữu ích nhất với mình. Nó giúp mình hỏi căn cứ kiểm tra và tách tiền linh kiện với tiền công, thay vì đồng ý ngay.",
+    "Nên có một bản câu hỏi rút gọn để lưu thành ghi chú hoặc in. Trên điện thoại mình muốn xem nhanh vài câu chính mà không đổi nhiều tab.",
+    "Video sửa xe có hình ảnh trực quan hơn, còn ở đây mình thích phần câu hỏi và cảnh báo. Mình thấy cách đọc từng mục phù hợp khi cần chuẩn bị trước."
+  ]},
+  {"id":"MOCK-03","profile":"Sinh viên mới dùng ứng dụng, hiểu chưa rõ định vị sản phẩm","answers":[
+    "Ban đầu mình nghĩ ứng dụng sẽ chỉ chỗ sửa xe. Dùng một lúc thì mình thấy chủ yếu là kiến thức và câu chuyện; mình chưa chú ý hết phần ghi sự cố.",
+    "Mình chấm 6/10. Nội dung có ích nhưng khác điều mình mong lúc đầu là tìm chỗ sửa gần nhất. Mình sẽ dùng để hiểu xe trước, không dùng để tìm địa điểm.",
+    "Mình sẽ xem khi đang ở nhà và muốn hiểu một tiếng kêu mới xuất hiện. Nếu đang vội ngoài đường, mình cần hướng xử lý ban đầu ngắn gọn hơn.",
+    "Cảnh báo an toàn là phần mình để ý nhất. Mình muốn biết khi nào cần ngừng đi chứ không muốn tự làm thử những thao tác không quen.",
+    "Trang đầu nên nói ngắn gọn hơn ứng dụng giúp làm gì và không cung cấp dịch vụ gì. Như vậy người mới sẽ bớt hiểu nhầm giống mình lúc đầu.",
+    "Mình thường tìm địa điểm trên Google Maps nên hai công cụ có mục đích khác nhau. Điểm hơn ở đây là giải thích dấu hiệu; điểm mình còn thiếu là hướng dẫn bắt đầu."
+  ]},
+  {"id":"MOCK-04","profile":"Sinh viên chủ yếu đi xe buýt, thỉnh thoảng mượn xe máy","answers":[
+    "Mình hiểu đây là nơi học kiến thức xe máy và đọc chia sẻ. Vì không đi xe máy thường xuyên nên mình xem nó giống tài liệu chuẩn bị hơn là công cụ hằng ngày.",
+    "Với nhu cầu của mình chỉ khoảng 4/10. Cách trình bày khá rõ nhưng mình ít có xe riêng để theo dõi, nên chưa có lý do quay lại thường xuyên.",
+    "Trước khi mượn xe của người thân hoặc khi bạn hỏi về một dấu hiệu, mình có thể mở xem các lưu ý cơ bản. Mình không nghĩ sẽ dùng mỗi tuần.",
+    "Hướng dẫn quan sát an toàn quan trọng nhất. Khi mượn xe, mình cần biết những dấu hiệu bên ngoài nên chú ý mà không can thiệp vào xe của người khác.",
+    "Nên có một lối vào cho người chưa biết gì về xe, giải thích các nhóm bộ phận thật ngắn. Hiện mình còn phải đoán vài tên gọi ở phần thư viện.",
+    "So với hỏi người thân thì đọc ở đây chủ động hơn, nhưng người thân hiểu chiếc xe mình mượn hơn. Với mình ứng dụng bổ sung thông tin chứ chưa thay thế việc hỏi."
+  ]},
+  {"id":"MOCK-05","profile":"Sinh viên đi xe tay ga trên điện thoại, thường cần tra cứu nhanh","answers":[
+    "Mình hiểu là nơi tra các triệu chứng và biết mình nên quan sát gì trước khi mang xe đi kiểm tra. Các câu chuyện giúp mình có thêm tình huống để hình dung.",
+    "Mình thấy 7/10. Có câu hỏi thực tế và cách chia nhóm khá dễ hiểu, nhưng lúc đang vội mình chưa muốn đọc hết một bài dài.",
+    "Khi chuẩn bị ra khỏi nhà mà xe không nổ, mình muốn tra nhanh dấu hiệu và ghi lại. Sau khi đã xử lý xong mình mới đọc phần chia sẻ liên quan.",
+    "Tìm kiếm là quan trọng nhất. Nếu phải đoán tên nhóm bộ phận trước thì mình sẽ mất thời gian, vì mình thường chỉ mô tả được tiếng hoặc cảm giác xe.",
+    "Mình muốn các dấu hiệu nghiêm trọng có phần tóm tắt ba việc đầu tiên cần làm. Các giải thích chi tiết có thể để bên dưới để đọc khi không vội.",
+    "So với đọc một bài dài trên mạng, việc tách nội dung thành tab dễ nhìn hơn. Tuy nhiên trên màn hình nhỏ mình cần vuốt mới thấy hết tên tab."
+  ]},
+  {"id":"MOCK-06","profile":"Sinh viên ít gặp sự cố, muốn theo dõi chi phí và bảo dưỡng","answers":[
+    "Theo mình ứng dụng giúp lưu lại chuyện xe và tham khảo kiến thức. Bảng tiền hiện là số minh họa nên mình không hiểu đó là báo giá thật.",
+    "Khoảng 6/10. Mình ít gặp lỗi nên chưa cần dùng thường xuyên. Phần ghi sự cố có thể hữu ích, nhưng nhu cầu của mình gần với ghi lịch bảo dưỡng hơn.",
+    "Khi có một lần kiểm tra hoặc sửa xe, mình sẽ ghi tình trạng và cách đã xử lý để sau này nhớ lại. Chưa chắc mình sẽ mở nếu xe vẫn bình thường.",
+    "Sổ sự cố cá nhân quan trọng nhất. Mình muốn xem lại xe đã có biểu hiện gì và đã xử lý ra sao thay vì để thông tin rải rác trong tin nhắn.",
+    "Mình muốn ghi được số km và chi phí thực tế ngay trong sự cố, thay vì phải để ở ghi chú. Như vậy việc xem lại sau vài tháng sẽ có ích hơn.",
+    "So với ứng dụng ghi chú, ở đây có liên kết thẳng từ ghi chép sang triệu chứng. Nhưng ghi chú thông thường hiện linh hoạt hơn ở phần số km và khoản chi."
+  ]},
+  {"id":"MOCK-07","profile":"Sinh viên đi xe số mỗi ngày, từng khó mô tả tình trạng xe","answers":[
+    "Mình thấy ứng dụng hướng dẫn bắt đầu từ điều quan sát được, rồi mới đến nguyên nhân có thể liên quan. Nó không yêu cầu mình tự biết tên lỗi từ đầu.",
+    "Mình chấm 8/10. Điểm hợp nhu cầu là giúp mình nói rõ tiếng đề, thời điểm và hoàn cảnh thay vì chỉ kể xe bị hỏng. Nguồn kỹ thuật vẫn là điều mình muốn xem thêm.",
+    "Mình sẽ dùng khi thấy xe khác thường trước giờ đi học, sau đó lưu lại để đọc kỹ lúc rảnh. Mình cũng có thể gửi tên triệu chứng cho bạn cùng phòng tham khảo.",
+    "Liên kết từ triệu chứng sang hướng dẫn và câu hỏi quan trọng nhất. Mình không phải tìm lại cùng một chủ đề ở nhiều nơi.",
+    "Nên bổ sung từ đồng nghĩa như cách gọi miền Nam hoặc tiếng nói thường ngày. Người dùng không biết thuật ngữ sẽ dễ tìm đúng biểu hiện hơn.",
+    "Các nhóm mạng xã hội có nhiều trải nghiệm đa dạng hơn, còn ở đây nội dung được chia mục dễ đọc. Vì đang là demo nên lượng trao đổi thực vẫn còn hạn chế."
+  ]},
+  {"id":"MOCK-08","profile":"Sinh viên ưu tiên an toàn, từng lo lắng khi xe có dấu hiệu bất thường","answers":[
+    "Mình hiểu đây là tài liệu giúp đánh giá bước tiếp theo an toàn, không phải công cụ chẩn đoán. Mình chú ý phần phân biệt quan sát được với thao tác cần chuyên môn.",
+    "Khoảng 9/10 với nhu cầu tìm hiểu của mình. Mình thích việc ứng dụng nói rõ khi nào nên ngừng sử dụng xe, thay vì khuyến khích thử sửa mọi thứ.",
+    "Khi thấy phanh khác thường hoặc có mùi xăng, mình sẽ xem cảnh báo trước. Mình sẽ không dựa vào câu chuyện của người khác để tự cho rằng xe mình vẫn đi được.",
+    "Cảnh báo theo mức độ quan trọng nhất. Nếu có rủi ro thì mình cần biết ưu tiên dừng xe, còn giải thích nguyên nhân có thể đọc sau.",
+    "Mình muốn cảnh báo nguy hiểm được nhìn thấy ngay trong kết quả tìm kiếm và dùng câu chữ thật ngắn. Màu sắc nên luôn đi cùng nhãn để tránh hiểu nhầm.",
+    "So với các mẹo sửa xe ngắn mình từng xem, mình thích giới hạn thao tác rõ ràng ở đây. Điểm còn thiếu là hình minh họa đúng từng bước quan sát."
+  ]},
+  {"id":"MOCK-09","profile":"Sinh viên muốn học từ cộng đồng, quen đọc chia sẻ trên mạng xã hội","answers":[
+    "Mình thấy có hai phần: kiến thức được chia theo triệu chứng và trải nghiệm của người dùng. Từ bài chia sẻ có thể quay sang thư viện để hiểu dấu hiệu liên quan.",
+    "Mình chấm 7/10. Đọc câu chuyện dễ liên hệ với mình hơn, nhưng vì bài hiện được gắn demo nên mình chưa thể đánh giá độ hữu ích của một cộng đồng thật.",
+    "Sau khi xe gặp vấn đề, mình sẽ tìm câu chuyện cùng loại xe và đọc xem mọi người đã hỏi gì khi kiểm tra. Mình chỉ dùng đó làm gợi ý trao đổi.",
+    "Bộ lọc cộng đồng quan trọng nhất. Lọc theo triệu chứng và loại xe giúp mình bớt phải đọc những trường hợp không liên quan.",
+    "Khi có người dùng thật, mình muốn thấy rõ chi tiết nào do người đăng nhận định và chi tiết nào đã được xác nhận. Đừng chỉ dùng số lượt hữu ích để thể hiện độ đúng.",
+    "So với nhóm Facebook mình hay đọc, bộ lọc ở đây có trật tự hơn. Đổi lại hiện chưa có nhiều cuộc trao đổi thật để mình hỏi tiếp một trường hợp cụ thể."
+  ]},
+  {"id":"MOCK-10","profile":"Sinh viên đi xe số, quan tâm sự rõ ràng về phương án và chi phí","answers":[
+    "Mình hiểu ứng dụng giúp chuẩn bị kiến thức trước khi quyết định sửa hoặc thay chi tiết. Phần so sánh có tách linh kiện và công, nhưng giá đang là dữ liệu minh họa.",
+    "Mình chấm 8/10. Mình thích cách giải thích lý do áp dụng, ưu điểm và hạn chế. Nếu sau này có nguồn giá đáng tin thì phần này sẽ hữu ích hơn với mình.",
+    "Khi được đề xuất thay một linh kiện, mình sẽ mở để hiểu có những cách xử lý nào và cần hỏi thêm điều gì. Mình không dùng số tiền demo để mặc cả giá.",
+    "So sánh phương án quan trọng nhất với mình. Mình muốn hiểu sự khác nhau giữa bảo dưỡng, sửa và thay, không chỉ nhìn vào tổng tiền.",
+    "Cần ghi nguồn, khu vực và thời điểm nếu sau này đưa giá thực vào. Chi phí khác nhau theo dòng xe nên mình muốn điều kiện áp dụng được thể hiện rõ.",
+    "So với một bảng giá đơn lẻ mình từng đọc, ở đây có cả lý do áp dụng phương án. Điểm yếu hiện tại là số tiền chưa được xác minh nên chưa thể so sánh giá thật."
+  ]},
+  {"id":"MOCK-11","profile":"Sinh viên đã có kinh nghiệm cơ bản về xe, nhu cầu tra cứu không cao","answers":[
+    "Theo mình đây là thư viện nhập môn và chỗ lưu trải nghiệm. Nội dung hướng tới người chưa rành xe, không phải tài liệu kỹ thuật sâu cho người tự sửa.",
+    "Với mình là 5/10 vì phần lớn dấu hiệu cơ bản mình đã biết. Mình đánh giá cách tổ chức khá dễ đọc, nhưng chưa thấy nội dung đủ sâu để quay lại nhiều.",
+    "Mình sẽ mở khi muốn tìm cách giải thích cho bạn chưa có kinh nghiệm hoặc lưu lại một tình huống. Khi cần thông số chi tiết, mình vẫn đọc sách đúng dòng xe.",
+    "Liên kết kiến thức với câu chuyện quan trọng nhất. Nó giúp thấy một dấu hiệu có nhiều khả năng, thay vì mặc định trường hợp nào cũng cùng lỗi.",
+    "Mình muốn có nguồn tham khảo cụ thể và phạm vi áp dụng cho từng dòng xe. Có thể thêm phần thuật ngữ, nhưng không nên biến thành hướng dẫn tháo sửa nguy hiểm.",
+    "So với sách hướng dẫn của xe, ứng dụng dễ tìm theo triệu chứng hơn. Sách vẫn có thông số và phạm vi rõ hơn; với mình hai nguồn nên được dùng bổ sung nhau."
+  ]},
+  {"id":"MOCK-12","profile":"Sinh viên đi xe tay ga, ưu tiên lưu nội dung dễ tìm lại","answers":[
+    "Mình hiểu đây là chỗ tìm rồi lưu các kiến thức cần thiết cho xe. Sau khi thử lưu một triệu chứng, mình tìm lại được trong mục nội dung đã lưu.",
+    "Khoảng 7/10. Việc lưu lại khá tiện nhưng mình hơi ngại dữ liệu chỉ ở trình duyệt đang dùng. Đổi máy sẽ không có những nội dung mình đã đánh dấu.",
+    "Mình sẽ lưu trước các dấu hiệu thường gặp và mở lại khi cần hỏi về xe. Nếu gặp biểu hiện mới thì mình tìm trong thư viện rồi bổ sung ghi chép.",
+    "Lưu nội dung quan trọng nhất với mình. Mình không muốn mỗi lần cần lại phải nhớ từ khóa hoặc mò lại bài đã đọc.",
+    "Sau giai đoạn demo, mình muốn danh sách đã lưu đồng bộ theo tài khoản. Hiện nên giữ thông báo về nơi lưu dữ liệu để người dùng biết giới hạn này.",
+    "So với lưu ảnh chụp màn hình, nội dung ở đây có đường dẫn sang phần liên quan nên dễ đọc tiếp. Tuy nhiên ảnh chụp hiện tiện chuyển sang thiết bị khác hơn."
+  ]},
+  {"id":"MOCK-13","profile":"Sinh viên mới đi xe máy, chưa quen từ chuyên môn","answers":[
+    "Mình hiểu là nơi để biết các dấu hiệu xe có thể liên quan tới những gì. Một vài từ như ly hợp hoặc hệ thống sạc mình chưa hiểu hết dù đã đọc phần mô tả.",
+    "Mình chấm 7/10. Nội dung giúp mình đỡ ngợp hơn khi tìm trên mạng, nhưng nếu có hình chỉ rõ vị trí bộ phận thì mình sẽ tự tin hơn khi đọc.",
+    "Mình sẽ mở khi nghe tiếng lạ hoặc trước lúc hỏi người kiểm tra xe. Mình muốn có cách gọi dấu hiệu dễ hiểu để mô tả, không muốn tự kết luận nguyên nhân.",
+    "Hướng dẫn nhận biết dấu hiệu là quan trọng nhất. Mình chưa phân biệt được nhóm động cơ với truyền động nên cần đi từ mô tả rất cơ bản.",
+    "Nên có ảnh hoặc sơ đồ chỉ vị trí bộ phận và giải nghĩa từ khó ngay trong bài. Mình muốn hiểu từ đó mà không phải rời ứng dụng để tìm tiếp.",
+    "Video có lợi thế cho mình nhìn thấy vị trí thực tế, còn thư viện ở đây dễ tra lại nội dung hơn. Mình thích có cả minh họa và văn bản ngắn trong cùng trang."
+  ]},
+  {"id":"MOCK-14","profile":"Sinh viên muốn thử đăng chia sẻ và nhận trao đổi","answers":[
+    "Mình thấy ứng dụng vừa là thư viện vừa có chỗ kể trải nghiệm. Mình thử điền bài, xem trước rồi gửi; bài chuyển sang chờ duyệt chứ không hiện ngay ở cộng đồng.",
+    "Khoảng 8/10. Mẫu bài khiến mình kể rõ tình huống và bài học hơn. Mình vẫn muốn được giải thích rõ hơn về bước chờ duyệt để biết sau đó cần làm gì.",
+    "Sau khi xử lý một sự cố, mình sẽ ghi lại để lần sau nhớ và chia sẻ điều mình đã học. Mình cũng có thể đọc phần trao đổi của một bài liên quan.",
+    "Xem trước bài viết quan trọng nhất với mình. Nó giúp kiểm tra lại câu chữ, chi phí và hình ảnh trước khi gửi, nhất là khi nội dung dễ gây hiểu nhầm.",
+    "Nên cho người mới thấy ngay bài chờ duyệt nằm ở đâu và tiêu chí cần bổ sung là gì. Sau này có hệ thống thật thì mình muốn nhận phản hồi khi trạng thái đổi.",
+    "So với đăng một đoạn tự do trong nhóm chat, mẫu bài ở đây đầy đủ bối cảnh hơn. Đổi lại, điền nhiều trường sẽ mất công nếu mình chỉ muốn kể chuyện ngắn."
+  ]},
+  {"id":"MOCK-15","profile":"Đối tượng giả lập 15 · K69 · Kinh tế · dùng xe tay ga","answers":[
+    "Mình hiểu ứng dụng giúp sinh viên tìm hiểu dấu hiệu xe và chuẩn bị câu hỏi khi đi kiểm tra. Nó không đưa một kết luận chắc chắn chỉ từ biểu hiện mình chọn.",
+    "Mình chấm 8/10. Mình ít hiểu về xe nên cần lời giải thích dễ đọc hơn là nhiều tên linh kiện. Các câu hỏi gợi ý đúng điều mình hay ngại hỏi.",
+    "Trước khi đồng ý một phương án xử lý, mình sẽ xem lý do và ghi lại những câu còn thắc mắc. Nếu có dấu hiệu nguy hiểm thì mình ưu tiên dừng xe.",
+    "Sổ câu hỏi quan trọng nhất. Mình muốn hiểu tại sao phải thay và căn cứ nào cho thấy chi tiết đó không còn dùng được.",
+    "Mình muốn chọn nhiều câu hỏi từ các triệu chứng rồi gom vào một danh sách. Như vậy đi kiểm tra một lần có thể xem hết mà không chuyển qua lại.",
+    "So với hỏi nhiều người quen, ứng dụng cho mình một cách chuẩn bị có thứ tự. Người quen vẫn có kinh nghiệm về chiếc xe cụ thể mà nội dung chung chưa biết được."
+  ]},
+  {"id":"MOCK-16","profile":"Đối tượng giả lập 16 · K70 · Thiết kế · thường đọc trên điện thoại","answers":[
+    "Theo mình đây là cẩm nang xe máy có phần cộng đồng. Mình nhận ra được nhóm triệu chứng và các mức cảnh báo, còn bảng chi phí cần vuốt ngang trên điện thoại.",
+    "Mình thấy 7/10. Giao diện nhẹ nhàng và các mục dễ phân biệt. Với những bảng nhiều cột, trải nghiệm trên điện thoại chưa nhanh bằng xem bằng laptop.",
+    "Mình sẽ dùng điện thoại để tìm dấu hiệu trước, rồi đọc phần so sánh dài lúc có thời gian. Lúc đứng cạnh xe mình chỉ cần các ý chính và cảnh báo.",
+    "Cách trình bày cảnh báo và hướng dẫn quan trọng nhất. Nếu nội dung quá dài hoặc khó đọc thì mình có thể bỏ qua đúng phần cần chú ý.",
+    "Ở bảng chi phí nên thêm gợi ý có thể vuốt ngang hoặc cách xem từng phương án thành thẻ. Mình muốn nhìn được tổng quan mà không phải nhớ nhiều cột.",
+    "So với một trang bài viết dài, ở đây điều hướng và nhóm nội dung rõ hơn. Nhưng những nội dung nhiều cột vẫn hợp với màn hình lớn hơn."
+  ]},
+  {"id":"MOCK-17","profile":"Đối tượng giả lập 17 · K68 · Kỹ thuật cơ khí · đi xe côn tay","answers":[
+    "Mình hiểu đây là nền tảng chia sẻ và tham khảo kiến thức, không phải công cụ xác định lỗi từ xa. Mình thấy cần phân biệt rõ loại truyền động của từng xe.",
+    "Mình chấm 6/10. Khung nội dung khá ổn nhưng mình đi xe côn tay nên muốn thấy điều kiện áp dụng cụ thể hơn. Kiến thức chung chưa đủ cho mọi mẫu xe.",
+    "Khi ghi nhận tiếng xích hoặc một thay đổi khi tăng tốc, mình sẽ dùng để hệ thống hóa dấu hiệu. Mình vẫn cần người có chuyên môn kiểm tra trực tiếp.",
+    "Lọc theo đúng loại xe quan trọng nhất. Một trải nghiệm của xe ga có thể không phù hợp với xe côn tay dù người dùng mô tả cùng một chữ rung.",
+    "Mình muốn thư viện có nhãn loại xe phù hợp và phần không áp dụng. Việc này hữu ích hơn là thêm nhiều bài mà chưa rõ dành cho xe nào.",
+    "Các diễn đàn chuyên một dòng xe có nhiều chi tiết hơn cho xe mình. Xe Ơi dễ tiếp cận hơn với người mới, nhưng cần thể hiện phạm vi nội dung rõ hơn."
+  ]},
+  {"id":"MOCK-18","profile":"Đối tượng giả lập 18 · K71 · Ngôn ngữ · mới bắt đầu đi xe số","answers":[
+    "Mình hiểu ứng dụng giúp bắt đầu từ điều mình thấy như phanh kêu hoặc xe khó nổ, rồi đọc từng phần để biết nên quan sát và hỏi thêm điều gì.",
+    "Mình chấm 9/10 cho nhu cầu người mới. Mình thích việc không phải biết tên lỗi mới tìm được. Tuy vậy mình vẫn cần giải thích đơn giản hơn ở vài tên bộ phận.",
+    "Mình sẽ đọc trước các dấu hiệu phổ biến khi mới đi xe và mở lại khi thấy thay đổi. Với tình huống nguy hiểm mình sẽ không cố làm đủ checklist.",
+    "Tra cứu theo lời mô tả là quan trọng nhất. Mình dễ nói xe đề yếu hoặc thắng không ăn hơn là nhớ đúng thuật ngữ kỹ thuật.",
+    "Nên mở rộng cách gọi thường dùng và gợi ý từ khóa khi chưa có kết quả. Mình cũng muốn một vài hình nhỏ để liên hệ tên bộ phận với vị trí trên xe.",
+    "So với tự tìm bằng từ mình đoán trên mạng, có danh sách triệu chứng giúp mình định hướng. Điểm còn thiếu là giải thích trực quan cho người chưa từng học về xe."
+  ]},
+  {"id":"MOCK-19","profile":"Đối tượng giả lập 19 · K69 · Công nghệ thông tin · thử trên hai thiết bị","answers":[
+    "Mình hiểu đây là bản frontend để thử thư viện, cộng đồng và sổ sự cố. Đăng nhập hiện là demo; dữ liệu thao tác được giữ riêng trên trình duyệt đang dùng.",
+    "Mình chấm 5/10 nếu xét việc dùng lâu dài, khoảng 8/10 cho một bản mô phỏng giao diện. Hiện mình chưa thể tiếp tục các ghi chép ở thiết bị khác.",
+    "Mình có thể dùng ngay để đọc kiến thức trên một thiết bị. Để dùng làm sổ theo dõi thường xuyên, mình cần việc lưu dữ liệu ổn định và chuyển máy được.",
+    "Lưu trữ và đồng bộ theo tài khoản là quan trọng nhất cho nhu cầu của mình. Mình muốn dữ liệu của mình theo mình, không phụ thuộc một trình duyệt.",
+    "Khi làm backend nên ưu tiên xác thực thật, quyền sở hữu nội dung và đồng bộ trước. Trong bản demo, cần tiếp tục nói rõ rằng đăng nhập chưa tạo tài khoản máy chủ.",
+    "So với các công cụ ghi chú đồng bộ mình dùng, bản này còn thiếu khả năng chuyển thiết bị. Bù lại, liên kết trực tiếp tới triệu chứng là điểm phù hợp riêng với chuyện xe."
+  ]},
+  {"id":"MOCK-20","profile":"Đối tượng giả lập 20 · K70 · Quản trị kinh doanh · quan tâm độ tin cậy","answers":[
+    "Mình hiểu ứng dụng gom kiến thức và câu chuyện để sinh viên tham khảo trước khi ra quyết định. Mình chú ý việc các bài mẫu và số tiền minh họa đều có nhãn.",
+    "Mình chấm 7/10. Mình thích cách nói rõ giới hạn thông tin, nhưng chưa thể xem các ví dụ demo như bằng chứng ứng dụng đã giúp người dùng thật.",
+    "Mình sẽ dùng trước lúc hỏi về một sự cố hoặc đọc lại sau khi được giải thích phương án. Mình muốn đối chiếu nội dung với nguồn và tình trạng xe cụ thể.",
+    "Nguồn và trạng thái xác minh là quan trọng nhất với mình. Nếu chỉ có nhiều câu chuyện mà không phân biệt độ tin cậy thì mình vẫn khó quyết định nên tin phần nào.",
+    "Nên cho biết bài kỹ thuật được rà soát bởi ai, ngày nào, và giữ riêng trải nghiệm cá nhân. Giá cần có nguồn hoặc tiếp tục ghi rõ chưa xác minh như hiện tại.",
+    "So với tìm thông tin rải rác, ứng dụng có cấu trúc dễ so sánh hơn. Điểm hạn chế là cộng đồng và giá hiện còn là dữ liệu mẫu nên chưa đánh giá được giá trị thực tế."
+  ]}
+]
