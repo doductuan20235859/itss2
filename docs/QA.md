@@ -1,5 +1,12 @@
 # Kết quả kiểm tra frontend
 
+## Cập nhật Bảo mật, RAG & Vệ sinh Chất lượng — 15/12/2026
+
+- Vá bảo mật `/api/chat`: ưu tiên `x-vercel-forwarded-for` / `x-real-ip` / phần tử cuối `x-forwarded-for` để chống giả mạo IP, thay ngưỡng khóa `503` bằng LRU eviction (`MAX_BUCKETS = 5000`), nâng ngưỡng rate limit lên `40 request/phút/IP` phù hợp môi trường lớp học dùng chung Wi-Fi, bổ sung kiểm tra `sec-fetch-site`, `referer` và yêu cầu Origin/Referer khi chạy production trên Vercel (`VERCEL=1` hoặc `CHAT_REQUIRE_ORIGIN=1`).
+- Nâng cấp `chat-knowledge.ts`: xử lý ngữ cảnh phủ định (`detectDanger` không bắt nhầm câu như *"không có mùi xăng"*), giữ từ khóa kỹ thuật tiếng Việt 2 ký tự (`de`, `ga`, `so`, `ro`, `no`, `po`, `bo`, `co`, `ac`, `km`) và chấm điểm theo ranh giới token.
+- Xử lý triệt để toàn bộ **6 lỗi** `react-hooks/set-state-in-effect` và **8 cảnh báo** ESLint (`npm run lint`: 0 errors, 0 warnings); `npm run typecheck` chạy độc lập thành công không phụ thuộc build trước; bổ sung nén ảnh client trong `ImageUpload` để bảo vệ dung lượng `localStorage`.
+- Chuyển `shadcn` sang `devDependencies`, xử lý lỗ hổng `npm audit`, bổ sung `.env.example` và GitHub Actions CI (`.github/workflows/ci.yml`).
+
 ## Cập nhật Trợ lý AI — 07/12/2026
 
 - Production build và TypeScript: đạt.

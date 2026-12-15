@@ -8,10 +8,9 @@
   trả HTTP 200 và hiển thị đúng ứng dụng Xe Ơi.
 - Thư mục local đã được liên kết với project bằng Vercel CLI.
 
-Cập nhật chính project này sau khi sửa code:
+Cập nhật chính project này sau khi sửa code (từ thư mục gốc của repository):
 
 ```powershell
-cd D:\itss\frontend
 npx --yes vercel@latest deploy --prod --scope itss6 --project xeoi-frontend
 ```
 
@@ -23,13 +22,11 @@ cho bản demo. Trợ lý AI cần `GEMINI_API_KEY` và `GEMINI_MODEL`.
 Thêm key dạng Sensitive vào môi trường Production và deploy lại để áp dụng.
 Không đưa key vào file `vercel.json` hoặc biến `NEXT_PUBLIC_*`.
 Thiếu key chỉ ảnh hưởng chat, các chức năng dữ liệu mẫu vẫn hoạt động.
-Có thể deploy bằng CLI trực tiếp
-từ thư mục `frontend`, không bắt buộc tạo repository GitHub.
+Có thể deploy bằng CLI trực tiếp từ thư mục gốc của repository, không bắt buộc tạo từ GitHub.
 
 ## Đăng nhập
 
 ```powershell
-cd D:\itss\frontend
 npx --yes vercel@latest login
 ```
 

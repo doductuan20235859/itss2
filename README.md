@@ -3,8 +3,7 @@
 **Website:** <https://xeoi-frontend.vercel.app> — Vercel Hobby.
 Xem [hướng dẫn deploy và cập nhật](docs/DEPLOY.md).
 
-Frontend MVP **Xe Ơi** dành cho sinh viên, dựa trên đặc tả trong `../prompt.txt`
-và phạm vi frontend đã thống nhất. Giao diện desktop-first, có responsive,
+Frontend MVP **Xe Ơi** dành cho sinh viên. Giao diện desktop-first, có responsive,
 tương tác với dữ liệu mẫu và lưu thay đổi trên trình duyệt bằng localStorage.
 
 Đây là bản demo có API Gemini cho Trợ lý AI; chưa có database hoặc xác thực máy chủ.
@@ -13,16 +12,16 @@ xác minh; nguyên nhân và nội dung kiểm tra chỉ để tham khảo.
 
 ## Môi trường
 
-- Node.js LTS và npm. Máy hiện tại sử dụng Node.js 26.
+- Node.js 20 LTS trở lên (khuyến nghị Node.js 22 LTS) và npm.
 - Git để quản lý source code.
 - PostgreSQL không cần chạy trong giai đoạn frontend.
 
 ## Chạy ứng dụng
 
-Mở PowerShell hoặc terminal trong VS Code:
+Mở PowerShell hoặc terminal trong thư mục gốc của repository (`itss2`):
 
 ```powershell
-cd D:\itss\frontend
+npm ci
 npm run dev
 ```
 
@@ -46,14 +45,14 @@ npm ci
 ## Lệnh hỗ trợ
 
 ```powershell
+npm run typecheck
+npm run lint
 npm run build
 npm run start
-npm run lint
 npm run test:e2e
 ```
 
-`npm run build` tạo production build; `npm run start` chạy build đó.
-`npm run lint` kiểm tra quy tắc code.
+`npm run typecheck` kiểm tra kiểu dữ liệu TypeScript độc lập. `npm run lint` kiểm tra quy tắc ESLint. `npm run build` tạo production build; `npm run start` chạy build đó.
 
 ## Tài khoản demo
 
@@ -143,7 +142,13 @@ nhập, menu điện thoại và phục hồi dữ liệu trình duyệt bị l�
 
 ## Cấu hình Trợ lý AI
 
-Tạo `.env.local` trong thư mục `frontend` (file này được Git và Vercel upload bỏ qua):
+Sao chép `.env.example` thành `.env.local` ở thư mục gốc của repository (`.env.local` được Git và Vercel upload bỏ qua):
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Sau đó điền khóa thật vào `.env.local`:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
@@ -165,7 +170,7 @@ Câu hỏi tối đa 500 ký tự; mỗi request gửi tối đa 20 tin gần nh
 Tình huống nguy hiểm và yêu cầu dịch vụ ngoài phạm vi có phản hồi xác định,
 không cần gọi AI. Các liên kết AI đề xuất được đối chiếu với nguồn có thật.
 
-Giới hạn 15 request/phút/IP được giữ trong bộ nhớ của từng server instance,
+Giới hạn 40 request/phút/IP được giữ trong bộ nhớ của từng server instance,
 không phải quota toàn hệ thống và có thể đặt lại khi instance khởi động lại.
 Kiểm soát chi tiêu thực tế tại Google Cloud/AI Studio. Bản demo chưa có giới
 hạn phân tán hoặc cơ chế đảm bảo tính đúng đắn kỹ thuật của mọi phản hồi AI.
