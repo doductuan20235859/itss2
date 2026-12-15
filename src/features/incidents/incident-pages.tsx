@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -43,40 +44,52 @@ const bangkokNow = () =>
   new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 16);
 const incidentDate = (value: string) =>
   displayDate(/Z$|[+-]\d\d:\d\d$/.test(value) ? value : `${value}+07:00`);
+function readInitialIncidentDraft(
+  params: URLSearchParams,
+): Partial<IncidentFormValues> | undefined {
+  if (typeof window === "undefined" || params.get("from") !== "assistant")
+    return undefined;
+  try {
+    const raw = sessionStorage.getItem("xeoi.chat.incident");
+    if (!raw) return undefined;
+    const value = JSON.parse(raw);
+    const draft = incidentSchema.partial().safeParse({
+      title: value.title,
+      description: value.description,
+      circumstance: value.circumstance,
+      note: value.note,
+      ...(value.symptomId && getSymptom(value.symptomId)
+        ? { symptomIds: [value.symptomId] }
+        : {}),
+    });
+    return draft.success ? draft.data : undefined;
+  } catch {
+    /* An invalid or unavailable transfer leaves the normal form usable. */
+    return undefined;
+  }
+}
+
 export function IncidentsPage() {
+  const params = useSearchParams();
+  const queryKey = params.toString();
   return (
     <RequireUser>
-      <IncidentList />
+      <IncidentList key={queryKey} queryKey={queryKey} />
     </RequireUser>
   );
 }
-function IncidentList() {
+function IncidentList({ queryKey }: { queryKey: string }) {
   const { user, state, setState, notify } = useDemo();
-  const params = useSearchParams();
-  const [open, setOpen] = useState(false);
+  const [chatDraft] = useState<Partial<IncidentFormValues> | undefined>(() =>
+    readInitialIncidentDraft(new URLSearchParams(queryKey)),
+  );
+  const selectedSymptom = new URLSearchParams(queryKey).get("symptom");
+  const [open, setOpen] = useState(() =>
+    Boolean((selectedSymptom && getSymptom(selectedSymptom)) || chatDraft),
+  );
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [chatDraft, setChatDraft] = useState<Partial<IncidentFormValues>>();
-  const selectedSymptom = params.get("symptom");
-  useEffect(() => {
-    if (selectedSymptom && getSymptom(selectedSymptom)) setOpen(true);
-  }, [selectedSymptom]);
-  useEffect(() => {
-    if (params.get("from") !== "assistant") return;
-    try {
-      const raw = sessionStorage.getItem("xeoi.chat.incident");
-      if (!raw) return;
-      const value = JSON.parse(raw);
-      const draft = incidentSchema.partial().safeParse({
-        title: value.title, description: value.description,
-        circumstance: value.circumstance, note: value.note,
-        ...(value.symptomId && getSymptom(value.symptomId) ? {symptomIds:[value.symptomId]} : {}),
-      });
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydrate a validated draft transferred through browser sessionStorage.
-      if (draft.success) { setChatDraft(draft.data); setOpen(true); }
-    } catch { /* An invalid or unavailable transfer leaves the normal form usable. */ }
-  }, [params]);
   const incidents = state.incidents
     .filter((incident) => incident.userId === user!.id)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -493,10 +506,13 @@ function IncidentDetail({ id }: { id: string }) {
               </section>
             )}
             {incident.image && (
-              <img
+              <Image
                 className="upload-preview"
                 src={incident.image}
                 alt="Hình ảnh trong ghi chép sự cố"
+                width={720}
+                height={230}
+                unoptimized
               />
             )}
             <div

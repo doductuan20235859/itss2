@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -133,10 +134,13 @@ export function PostDetail({ slug }: { slug: string }) {
             </div>
           )}
           {post.image && (
-            <img
+            <Image
               className="post-detail-cover"
               src={post.image}
               alt="Hình minh họa kèm theo câu chuyện"
+              width={900}
+              height={310}
+              unoptimized
             />
           )}
           <article className="card article-card">

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { HeartHandshake, PencilLine, Search, ShieldCheck } from "lucide-react";
 import {
   Breadcrumb,
@@ -15,21 +15,33 @@ import { matches, normalize } from "@/lib/format";
 import { useDemo } from "@/features/demo/demo-provider";
 
 export function CommunityBrowser() {
-  const { state } = useDemo();
   const params = useSearchParams();
-  const [query, setQuery] = useState(params.get("q") ?? "");
-  const [category, setCategory] = useState(params.get("category") ?? "all");
+  const initialQuery = params.get("q") ?? "";
+  const initialCategory = params.get("category") ?? "all";
+  return (
+    <CommunityBrowserContent
+      key={`${initialQuery}::${initialCategory}`}
+      initialQuery={initialQuery}
+      initialCategory={initialCategory}
+    />
+  );
+}
+
+function CommunityBrowserContent({
+  initialQuery,
+  initialCategory,
+}: {
+  initialQuery: string;
+  initialCategory: string;
+}) {
+  const { state } = useDemo();
+  const [query, setQuery] = useState(initialQuery);
+  const [category, setCategory] = useState(initialCategory);
   const [vehicle, setVehicle] = useState("all");
   const [symptomId, setSymptomId] = useState("all");
   const [cost, setCost] = useState("all");
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
-  useEffect(() => {
-    setQuery(params.get("q") ?? "");
-    setCategory(params.get("category") ?? "all");
-    setSymptomId("all");
-    setPage(1);
-  }, [params]);
   const filtered = state.posts
     .filter(
       (post) =>

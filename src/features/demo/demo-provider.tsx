@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type Dispatch,
   type ReactNode,
   type SetStateAction,
@@ -18,6 +19,110 @@ import { storedStateSchema } from "@/lib/validation";
 import type { DemoState, DemoUser, SavedType } from "@/types/domain";
 
 export const STORAGE_KEY = "xeoi.frontend.v1";
+
+type DemoSnapshot = {
+  state: DemoState;
+  ready: boolean;
+  storageError: string;
+};
+
+const SERVER_SNAPSHOT: DemoSnapshot = {
+  state: initialState,
+  ready: false,
+  storageError: "",
+};
+
+const CORRUPT_STORAGE_MSG =
+  "Không đọc được dữ liệu đã lưu. Bạn có thể tiếp tục trải nghiệm hoặc đặt lại bản demo trong trang Cá nhân.";
+const QUOTA_STORAGE_MSG =
+  "Trình duyệt không lưu được thay đổi. Hãy kiểm tra dung lượng hoặc quyền lưu trữ; dữ liệu hiện tại vẫn còn trong phiên này.";
+
+function createDemoStore() {
+  let snapshot: DemoSnapshot = SERVER_SNAPSHOT;
+  let hydrated = false;
+  const listeners = new Set<() => void>();
+
+  const emit = () => {
+    for (const listener of listeners) listener();
+  };
+
+  const hydrate = () => {
+    if (hydrated || typeof window === "undefined") return;
+    hydrated = true;
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        const parsed = storedStateSchema.parse(JSON.parse(stored));
+        const upgraded = upgradeCommunity(parsed);
+        if (parsed.version !== upgraded.version) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(upgraded));
+          } catch {
+            /* Keep upgraded state in memory if writing fails. */
+          }
+        }
+        snapshot = { state: upgraded, ready: true, storageError: "" };
+        return;
+      }
+      snapshot = { state: initialState, ready: true, storageError: "" };
+    } catch {
+      snapshot = {
+        state: initialState,
+        ready: true,
+        storageError: CORRUPT_STORAGE_MSG,
+      };
+    }
+  };
+
+  return {
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot: () => {
+      hydrate();
+      return snapshot;
+    },
+    getServerSnapshot: () => SERVER_SNAPSHOT,
+    setState: (action: SetStateAction<DemoState>) => {
+      hydrate();
+      const nextState =
+        typeof action === "function" ? action(snapshot.state) : action;
+      let nextError = snapshot.storageError;
+      if (!nextError) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+        } catch {
+          nextError = QUOTA_STORAGE_MSG;
+        }
+      }
+      snapshot = { state: nextState, ready: true, storageError: nextError };
+      emit();
+    },
+    reset: () => {
+      hydrated = true;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        for (let index = localStorage.length - 1; index >= 0; index--) {
+          const key = localStorage.key(index);
+          if (key?.startsWith("xeoi.chat.v1.")) localStorage.removeItem(key);
+        }
+        sessionStorage.removeItem("xeoi.chat.incident");
+      } catch {
+        /* The in-memory reset still works when storage is unavailable. */
+      }
+      snapshot = {
+        state: structuredClone(initialState),
+        ready: true,
+        storageError: "",
+      };
+      emit();
+    },
+  };
+}
+
 type DemoContextValue = {
   state: DemoState;
   setState: Dispatch<SetStateAction<DemoState>>;
@@ -33,9 +138,12 @@ type DemoContextValue = {
 const DemoContext = createContext<DemoContextValue | null>(null);
 
 export function DemoProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<DemoState>(initialState);
-  const [ready, setReady] = useState(false);
-  const [storageError, setStorageError] = useState("");
+  const [store] = useState(createDemoStore);
+  const { state, ready, storageError } = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot,
+  );
   const [toast, setToast] = useState<{
     message: string;
     error: boolean;
@@ -48,34 +156,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     timer.current = setTimeout(() => setToast(null), 4500);
   }, []);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = storedStateSchema.parse(JSON.parse(stored));
-        setState(upgradeCommunity(parsed));
-      }
-    } catch {
-      setStorageError(
-        "Không đọc được dữ liệu đã lưu. Bạn có thể tiếp tục trải nghiệm hoặc đặt lại bản demo trong trang Cá nhân.",
-      );
-    }
-    setReady(true);
-    return () => {
+  useEffect(
+    () => () => {
       if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!ready || storageError) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      setStorageError(
-        "Trình duyệt không lưu được thay đổi. Hãy kiểm tra dung lượng hoặc quyền lưu trữ; dữ liệu hiện tại vẫn còn trong phiên này.",
-      );
-    }
-  }, [state, ready, storageError]);
+    },
+    [],
+  );
 
   const user = state.users.find((item) => item.id === state.userId);
   const requireUser = () => {
@@ -96,7 +182,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const toggleSaved = (type: SavedType, contentId: string) => {
     if (!requireUser()) return;
     const exists = isSaved(type, contentId);
-    setState((current) => ({
+    store.setState((current) => ({
       ...current,
       saved: exists
         ? current.saved.filter(
@@ -112,18 +198,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     notify(exists ? "Đã bỏ lưu nội dung." : "Đã thêm vào nội dung đã lưu.");
   };
   const reset = () => {
-    setState(structuredClone(initialState));
-    setStorageError("");
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-      for (let index = localStorage.length - 1; index >= 0; index--) {
-        const key = localStorage.key(index);
-        if (key?.startsWith("xeoi.chat.v1.")) localStorage.removeItem(key);
-      }
-      sessionStorage.removeItem("xeoi.chat.incident");
-    } catch {
-      /* The in-memory reset still works when storage is unavailable. */
-    }
+    store.reset();
     notify("Đã đặt lại dữ liệu demo trên trình duyệt này.");
     router.push("/");
   };
@@ -132,7 +207,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     <DemoContext.Provider
       value={{
         state,
-        setState,
+        setState: store.setState,
         user,
         ready,
         storageError,

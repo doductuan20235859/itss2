@@ -1,7 +1,36 @@
 "use client";
+import Image from "next/image";
 import { ImagePlus, X } from "lucide-react";
 import { useState } from "react";
 import { FieldError } from "@/components/shared/common";
+
+const MAX_DIMENSION = 960;
+
+async function compressDataUrl(dataUrl: string): Promise<string> {
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new window.Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = dataUrl;
+    });
+    const scale = Math.min(1, MAX_DIMENSION / Math.max(img.width, img.height));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return dataUrl;
+    ctx.drawImage(img, 0, 0, width, height);
+    const compressed = canvas.toDataURL("image/webp", 0.78);
+    return compressed.startsWith("data:image/") && compressed.length < dataUrl.length
+      ? compressed
+      : dataUrl;
+  } catch {
+    return dataUrl;
+  }
+}
 
 export function ImageUpload({
   value,
@@ -31,7 +60,9 @@ export function ImageUpload({
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
-      onChange(data);
+      const finalData =
+        file.size > 120 * 1024 ? await compressDataUrl(data) : data;
+      onChange(finalData);
     } catch {
       setError("Không đọc được ảnh. Hãy chọn lại file.");
     } finally {
@@ -62,10 +93,13 @@ export function ImageUpload({
       <FieldError message={error} />
       {value && (
         <div style={{ position: "relative" }}>
-          <img
+          <Image
             className="upload-preview"
             src={value}
             alt="Ảnh minh họa đã chọn"
+            width={720}
+            height={230}
+            unoptimized
           />
           <button
             type="button"

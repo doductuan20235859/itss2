@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -165,15 +165,28 @@ export function KnowledgeOverview() {
 }
 export function KnowledgeBrowser() {
   const params = useSearchParams();
-  const [query, setQuery] = useState(params.get("q") ?? "");
-  const [category, setCategory] = useState(params.get("category") ?? "all");
+  const initialQuery = params.get("q") ?? "";
+  const initialCategory = params.get("category") ?? "all";
+  return (
+    <KnowledgeBrowserContent
+      key={`${initialQuery}::${initialCategory}`}
+      initialQuery={initialQuery}
+      initialCategory={initialCategory}
+    />
+  );
+}
+
+function KnowledgeBrowserContent({
+  initialQuery,
+  initialCategory,
+}: {
+  initialQuery: string;
+  initialCategory: string;
+}) {
+  const [query, setQuery] = useState(initialQuery);
+  const [category, setCategory] = useState(initialCategory);
   const [severity, setSeverity] = useState("all");
   const [page, setPage] = useState(1);
-  useEffect(() => {
-    setQuery(params.get("q") ?? "");
-    setCategory(params.get("category") ?? "all");
-    setPage(1);
-  }, [params]);
   const filtered = symptoms.filter(
     (symptom) =>
       (category === "all" || symptom.categoryId === category) &&

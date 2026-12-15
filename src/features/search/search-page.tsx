@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import {
   Breadcrumb,
@@ -25,15 +25,15 @@ import type { CategoryId } from "@/types/domain";
 export function SearchPage() {
   const params = useSearchParams();
   const query = params.get("q")?.trim() ?? "";
+  return <SearchPageContent key={query} query={query} />;
+}
+
+function SearchPageContent({ query }: { query: string }) {
   const router = useRouter();
   const { state } = useDemo();
   const [input, setInput] = useState(query);
   const [tab, setTab] = useState("all");
   const [limit, setLimit] = useState(10);
-  useEffect(() => {
-    setInput(query);
-    setLimit(10);
-  }, [query]);
   const entries: {
     title: string;
     description: string;

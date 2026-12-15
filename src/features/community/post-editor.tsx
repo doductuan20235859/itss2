@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -331,10 +332,13 @@ function EditorBody({ slug }: { slug?: string }) {
             <div className="preview-panel">
               <h2>{preview.title}</h2>
               {image && (
-                <img
+                <Image
                   className="upload-preview"
                   src={image}
                   alt="Ảnh minh họa bài chia sẻ"
+                  width={720}
+                  height={230}
+                  unoptimized
                 />
               )}
               <h3>Chuyện đã xảy ra</h3>

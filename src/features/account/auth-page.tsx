@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -25,9 +26,11 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
           Lưu điều hữu ích, ghi lại chuyện xe và chia sẻ những bài học cùng cộng
           đồng sinh viên.
         </p>
-        <img
+        <Image
           src="/illustrations/scooter.svg"
           alt="Chiếc xe máy nhỏ cùng bạn trên mọi hành trình"
+          width={540}
+          height={350}
         />
       </div>
       <div className="auth-form">

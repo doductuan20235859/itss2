@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -86,11 +87,12 @@ export function HomePage() {
           </div>
         </div>
         <div className="hero-art">
-          <img
+          <Image
             src="/illustrations/scooter.svg"
             alt="Minh họa chiếc xe máy màu cam, người bạn đồng hành mỗi ngày"
-            width="540"
-            height="350"
+            width={540}
+            height={350}
+            priority
           />
           <div className="hero-art-label">
             <ShieldCheck size={16} />

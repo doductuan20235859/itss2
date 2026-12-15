@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, ThumbsUp } from "lucide-react";
 import { Avatar, DemoBadge, SaveButton } from "@/components/shared/common";
@@ -18,9 +19,12 @@ export function PostCard({ post }: { post: CommunityPost }) {
           className="post-cover"
           aria-label={`Đọc bài: ${post.title}`}
         >
-          <img
+          <Image
             src={post.image}
             alt="Minh họa tình huống xe máy"
+            width={360}
+            height={240}
+            unoptimized
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         </Link>

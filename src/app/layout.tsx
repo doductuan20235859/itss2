@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { DemoProvider } from "@/features/demo/demo-provider";
 import { AppShell } from "@/components/layout/app-shell";
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
     "Góc kiến thức và kinh nghiệm về sự cố xe máy dành cho sinh viên. Cùng hiểu xe, kiểm tra an toàn và chia sẻ những bài học nhỏ trên hành trình.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="vi" className={`${vietnam.variable} antialiased`}>
       <body>
