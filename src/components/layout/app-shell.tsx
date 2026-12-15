@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowUpRight,
   BookOpen,
   Bot,
   Bookmark,
   CircleHelp,
-  ChevronDown,
+  ChevronRight,
   LayoutDashboard,
   Menu,
   NotebookPen,
@@ -39,13 +39,45 @@ const navigation = [
   { href: "/saved", label: "Nội dung đã lưu", icon: Bookmark },
   { href: "/profile", label: "Trang cá nhân", icon: UserRound },
 ];
+function TopbarSearchForm({ initialQuery }: { initialQuery: string }) {
+  const router = useRouter();
+  const [query, setQuery] = useState(initialQuery);
+  function search(event: FormEvent) {
+    event.preventDefault();
+    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+  }
+  return (
+    <form className="topbar-search" onSubmit={search} role="search">
+      <Search size={17} />
+      <input
+        aria-label="Tìm kiếm toàn bộ nội dung"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Tìm triệu chứng, kiến thức, kinh nghiệm…"
+      />
+      <button type="submit" aria-label="Tìm kiếm">
+        <span>↵</span>
+      </button>
+    </form>
+  );
+}
+
+function TopbarSearch({ pathname }: { pathname: string }) {
+  const searchParams = useSearchParams();
+  const urlQuery = pathname === "/search" ? (searchParams.get("q") ?? "") : "";
+  return (
+    <TopbarSearchForm
+      key={`${pathname}::${urlQuery}`}
+      initialQuery={urlQuery}
+    />
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const { user, storageError } = useDemo();
   const [menuOpen, setMenuOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const active = (href: string) =>
     href === "/"
       ? pathname === "/"
@@ -61,10 +93,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       : pathname === "/moderation"
         ? "Kiểm duyệt demo"
         : "Chào mừng bạn");
-  function search(event: FormEvent) {
-    event.preventDefault();
-    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
-  }
 
   return (
     <div className="app-shell">
@@ -151,7 +179,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {user ? "Tài khoản trải nghiệm" : "Đăng nhập để cùng chia sẻ"}
               </small>
             </span>
-            <ChevronDown size={15} />
+            <ChevronRight size={15} />
           </Link>
         </div>
       </aside>
@@ -167,18 +195,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             </button>
             <span className="topbar-page">{current}</span>
           </div>
-          <form className="topbar-search" onSubmit={search} role="search">
-            <Search size={17} />
-            <input
-              aria-label="Tìm kiếm toàn bộ nội dung"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Tìm triệu chứng, kiến thức, kinh nghiệm…"
-            />
-            <button type="submit" aria-label="Tìm kiếm">
-              <span>↵</span>
-            </button>
-          </form>
+          <Suspense fallback={<TopbarSearchForm initialQuery="" />}>
+            <TopbarSearch pathname={pathname} />
+          </Suspense>
           <div className="topbar-actions">
             <span className="experience-pill">
               <span />

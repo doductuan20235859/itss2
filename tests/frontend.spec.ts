@@ -303,10 +303,10 @@ test("post preview, moderation, comments, reply and reports", async ({
   await expect(page.getByRole("dialog")).toContainText(
     "Một lần xe khó đề trước giờ học của mình",
   );
-  await page
-    .getByRole("button", { name: "Gửi bài chờ duyệt", exact: true })
-    .click();
-  await expect(page).toHaveURL(/\/community\/post-/);
+  await page.getByRole("button", { name: "Gửi bài chờ duyệt", exact: true }).click();
+  await expect(page).toHaveURL(
+    /\/community\/post-mot-lan-xe-kho-de-truoc-gio-hoc-cua-minh-/,
+  );
   const postUrl = page.url();
   await expect(page.locator(".status-label").first()).toHaveText("Chờ duyệt");
   await logout(page);
@@ -532,4 +532,57 @@ test("corrupt local data has a recoverable error and unknown symptom returns 404
   await expect(
     page.getByRole("heading", { name: "Hình như mình đi lạc một chút." }),
   ).toBeVisible();
+});
+
+test("URL filter sync, browser back preservation, and mobile typography floors", async ({
+  page,
+}) => {
+  await page.goto("/symptoms");
+  await page.getByRole("button", { name: "Lốp & bánh xe", exact: true }).click();
+  await expect(page).toHaveURL(/\/symptoms\?category=tires/);
+  await page
+    .getByRole("combobox", { name: "Mức cảnh báo" })
+    .selectOption("danger");
+  await expect(page).toHaveURL(/severity=danger/);
+  await page.getByRole("link", { name: /Xe bị đảo/ }).first().click();
+  await expect(page).toHaveURL(/\/symptoms\/xe-bi-dao$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/category=tires/);
+  await expect(page).toHaveURL(/severity=danger/);
+  await expect(page.locator(".symptom-card")).toHaveCount(1);
+  await page.getByRole("button", { name: "Xóa bộ lọc", exact: true }).click();
+  await expect(page).toHaveURL(/\/symptoms$/);
+
+  await page.goto("/search?q=phanh");
+  await expect(
+    page.getByRole("textbox", { name: "Tìm kiếm toàn bộ nội dung", exact: true }),
+  ).toHaveValue("phanh");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const minHomeFont = await page.evaluate(() => {
+    const selectors = [
+      ".hero-copy > p",
+      ".quick-card h3",
+      ".quick-card > p",
+      ".quick-card .status-badge",
+      ".home-category h3",
+      ".home-category p",
+      ".hero-search input",
+      ".topbar-search input",
+    ];
+    return Math.min(
+      ...selectors.map((sel) => {
+        const el = document.querySelector(sel);
+        return el ? parseFloat(getComputedStyle(el).fontSize) : 0;
+      }),
+    );
+  });
+  expect(minHomeFont).toBeGreaterThanOrEqual(12);
+  const mobileInputFont = await page.evaluate(() =>
+    parseFloat(
+      getComputedStyle(document.querySelector(".hero-search input")!).fontSize,
+    ),
+  );
+  expect(mobileInputFont).toBeGreaterThanOrEqual(16);
 });

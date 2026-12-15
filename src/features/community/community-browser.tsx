@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { HeartHandshake, PencilLine, Search, ShieldCheck } from "lucide-react";
 import {
   Breadcrumb,
@@ -15,33 +15,46 @@ import { matches, normalize } from "@/lib/format";
 import { useDemo } from "@/features/demo/demo-provider";
 
 export function CommunityBrowser() {
-  const params = useSearchParams();
-  const initialQuery = params.get("q") ?? "";
-  const initialCategory = params.get("category") ?? "all";
-  return (
-    <CommunityBrowserContent
-      key={`${initialQuery}::${initialCategory}`}
-      initialQuery={initialQuery}
-      initialCategory={initialCategory}
-    />
-  );
-}
-
-function CommunityBrowserContent({
-  initialQuery,
-  initialCategory,
-}: {
-  initialQuery: string;
-  initialCategory: string;
-}) {
   const { state } = useDemo();
-  const [query, setQuery] = useState(initialQuery);
-  const [category, setCategory] = useState(initialCategory);
-  const [vehicle, setVehicle] = useState("all");
-  const [symptomId, setSymptomId] = useState("all");
-  const [cost, setCost] = useState("all");
-  const [sort, setSort] = useState("newest");
-  const [page, setPage] = useState(1);
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const urlQuery = params.get("q") ?? "";
+  const category = params.get("category") ?? "all";
+  const vehicle = params.get("vehicle") ?? "all";
+  const symptomId = params.get("symptom") ?? "all";
+  const cost = params.get("cost") ?? "all";
+  const sort = params.get("sort") ?? "newest";
+  const parsedPage = Number(params.get("page") ?? "1");
+  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const [queryInput, setQueryInput] = useState(urlQuery);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    },
+    [],
+  );
+
+  function updateParams(patch: Record<string, string | null>) {
+    const next = new URLSearchParams(params.toString());
+    for (const [key, value] of Object.entries(patch)) {
+      if (
+        !value ||
+        value === "all" ||
+        (key === "sort" && value === "newest") ||
+        (key === "page" && value === "1")
+      ) {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
+    }
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
   const filtered = state.posts
     .filter(
       (post) =>
@@ -60,7 +73,7 @@ function CommunityBrowserContent({
                   : post.cost > 300000))) &&
         matches(
           `${post.title} ${post.story} ${post.lesson} ${post.vehicleModel}`,
-          query,
+          queryInput,
         ),
     )
     .sort((a, b) =>
@@ -69,22 +82,18 @@ function CommunityBrowserContent({
           state.helpful.filter((key) => key.endsWith(`:${b.id}`)).length -
           (a.helpful +
             state.helpful.filter((key) => key.endsWith(`:${a.id}`)).length)
-        : sort === "relevance" && query.trim()
-          ? Number(normalize(b.title).includes(normalize(query))) -
-              Number(normalize(a.title).includes(normalize(query))) ||
+        : sort === "relevance" && queryInput.trim()
+          ? Number(normalize(b.title).includes(normalize(queryInput))) -
+              Number(normalize(a.title).includes(normalize(queryInput))) ||
             b.createdAt.localeCompare(a.createdAt)
           : b.createdAt.localeCompare(a.createdAt),
     );
   const total = Math.max(1, Math.ceil(filtered.length / 6));
   const current = Math.min(page, total);
   function reset() {
-    setQuery("");
-    setCategory("all");
-    setVehicle("all");
-    setSymptomId("all");
-    setCost("all");
-    setSort("newest");
-    setPage(1);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    setQueryInput("");
+    router.replace(pathname, { scroll: false });
   }
   return (
     <>
@@ -115,10 +124,14 @@ function CommunityBrowserContent({
           <Search size={17} />
           <input
             aria-label="Tìm bài chia sẻ"
-            value={query}
+            value={queryInput}
             onChange={(event) => {
-              setQuery(event.target.value);
-              setPage(1);
+              const nextValue = event.target.value;
+              setQueryInput(nextValue);
+              if (debounceRef.current) clearTimeout(debounceRef.current);
+              debounceRef.current = setTimeout(() => {
+                updateParams({ q: nextValue.trim() || null, page: null });
+              }, 200);
             }}
             placeholder="Tìm câu chuyện, loại xe, cách xử lý…"
           />
@@ -126,10 +139,9 @@ function CommunityBrowserContent({
         <select
           aria-label="Loại xe"
           value={vehicle}
-          onChange={(event) => {
-            setVehicle(event.target.value);
-            setPage(1);
-          }}
+          onChange={(event) =>
+            updateParams({ vehicle: event.target.value, page: null })
+          }
         >
           <option value="all">Tất cả loại xe</option>
           <option>Xe số</option>
@@ -139,10 +151,9 @@ function CommunityBrowserContent({
         <select
           aria-label="Khoảng chi phí"
           value={cost}
-          onChange={(event) => {
-            setCost(event.target.value);
-            setPage(1);
-          }}
+          onChange={(event) =>
+            updateParams({ cost: event.target.value, page: null })
+          }
         >
           <option value="all">Mọi mức chi phí</option>
           <option value="low">Dưới 100.000đ</option>
@@ -153,10 +164,9 @@ function CommunityBrowserContent({
         <select
           aria-label="Lọc triệu chứng cộng đồng"
           value={symptomId}
-          onChange={(event) => {
-            setSymptomId(event.target.value);
-            setPage(1);
-          }}
+          onChange={(event) =>
+            updateParams({ symptom: event.target.value, page: null })
+          }
         >
           <option value="all">Tất cả triệu chứng</option>
           {symptoms
@@ -175,11 +185,9 @@ function CommunityBrowserContent({
         <button
           className={`chip ${category === "all" ? "selected" : ""}`}
           aria-pressed={category === "all"}
-          onClick={() => {
-            setCategory("all");
-            setSymptomId("all");
-            setPage(1);
-          }}
+          onClick={() =>
+            updateParams({ category: null, symptom: null, page: null })
+          }
         >
           Tất cả
         </button>
@@ -188,11 +196,9 @@ function CommunityBrowserContent({
             key={item.id}
             className={`chip ${category === item.id ? "selected" : ""}`}
             aria-pressed={category === item.id}
-            onClick={() => {
-              setCategory(item.id);
-              setSymptomId("all");
-              setPage(1);
-            }}
+            onClick={() =>
+              updateParams({ category: item.id, symptom: null, page: null })
+            }
           >
             {item.name}
           </button>
@@ -207,19 +213,12 @@ function CommunityBrowserContent({
             Xóa bộ lọc
           </button>
           <select
-            className="field-input"
+            className="field-input sort-select"
             aria-label="Sắp xếp bài viết"
             value={sort}
-            style={{
-              fontSize: 10,
-              minHeight: 32,
-              padding: "5px 9px",
-              width: "auto",
-            }}
-            onChange={(event) => {
-              setSort(event.target.value);
-              setPage(1);
-            }}
+            onChange={(event) =>
+              updateParams({ sort: event.target.value, page: null })
+            }
           >
             <option value="newest">Mới nhất</option>
             <option value="helpful">Hữu ích nhất</option>
@@ -236,7 +235,11 @@ function CommunityBrowserContent({
                   <PostCard key={post.id} post={post} />
                 ))}
               </div>
-              <Pagination page={current} total={total} onChange={setPage} />
+              <Pagination
+                page={current}
+                total={total}
+                onChange={(nextPage) => updateParams({ page: String(nextPage) })}
+              />
             </>
           ) : (
             <EmptyState

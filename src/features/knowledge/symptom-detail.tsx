@@ -123,7 +123,20 @@ export function SymptomDetail({ symptom }: { symptom: Symptom }) {
                 ["repairs", "Phương án & chi phí"],
                 ["community", "Kinh nghiệm"],
               ].map(([value, label]) => (
-                <TabsTrigger value={value} key={value}>
+                <TabsTrigger
+                  value={value}
+                  key={value}
+                  onClick={(event) => {
+                    const list = event.currentTarget.parentElement;
+                    if (!list) return;
+                    const left = Math.max(
+                      0,
+                      event.currentTarget.offsetLeft -
+                        (list.clientWidth - event.currentTarget.clientWidth) / 2,
+                    );
+                    list.scrollTo({ left, behavior: "smooth" });
+                  }}
+                >
                   {label}
                 </TabsTrigger>
               ))}
@@ -240,31 +253,31 @@ export function SymptomDetail({ symptom }: { symptom: Symptom }) {
             </TabsContent>
             <TabsContent value="repairs">
               <div className="stack">
-                <SafetyNotice>
-                  Toàn bộ giá dưới đây là dữ liệu minh họa chưa xác minh, dùng
-                  để trải nghiệm bảng so sánh. Không phải báo giá hay khẳng định
-                  về giá thị trường.
-                </SafetyNotice>
+                <p className="cost-disclaimer" role="note">
+                  <strong>Lưu ý bảng giá mẫu:</strong> Toàn bộ giá dưới đây là
+                  dữ liệu minh họa chưa xác minh, dùng để trải nghiệm bảng so
+                  sánh. Không phải báo giá hay khẳng định về giá thị trường.
+                </p>
                 <div className="card article-card">
                   <h2>So sánh phương án tham khảo</h2>
                   <div className="cost-table-wrap">
-                    <table className="cost-table">
-                      <thead>
-                        <tr>
-                          <th>Phương án</th>
-                          <th>Linh kiện (VND)</th>
-                          <th>Công (VND)</th>
-                          <th>Tổng minh họa</th>
+                    <table className="cost-table" role="table">
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th role="columnheader">Phương án</th>
+                          <th role="columnheader">Linh kiện (VND)</th>
+                          <th role="columnheader">Công (VND)</th>
+                          <th role="columnheader">Tổng minh họa</th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody role="rowgroup">
                         {repairs
                           .filter((repair) =>
                             symptom.repairIds.includes(repair.id),
                           )
                           .map((repair) => (
-                            <tr key={repair.id}>
-                              <td>
+                            <tr key={repair.id} role="row">
+                              <td role="cell" data-label="Phương án">
                                 <strong>{repair.name}</strong>
                                 <p>
                                   <span className="pill">{repair.type}</span>
@@ -276,12 +289,14 @@ export function SymptomDetail({ symptom }: { symptom: Symptom }) {
                                   Hạn chế: {repair.limitation}
                                 </p>
                               </td>
-                              <td>
+                              <td role="cell" data-label="Linh kiện (VND)">
                                 {costRange(repair.partsCost)}
                                 <p>{repair.part}</p>
                               </td>
-                              <td>{costRange(repair.laborCost)}</td>
-                              <td>
+                              <td role="cell" data-label="Tiền công (VND)">
+                                {costRange(repair.laborCost)}
+                              </td>
+                              <td role="cell" data-label="Tổng minh họa">
                                 {costRange([
                                   repair.partsCost[0] + repair.laborCost[0],
                                   repair.partsCost[1] + repair.laborCost[1],
@@ -436,7 +451,12 @@ export function GuideDetail({ guide }: { guide: InspectionGuide }) {
             </p>
             <div
               className="row between"
-              style={{ fontSize: 10, color: "#9aac87", marginTop: 20 }}
+              style={{
+                fontSize: 13,
+                color: "#4a5944",
+                fontWeight: 500,
+                marginTop: 20,
+              }}
             >
               <span>Tiến độ quan sát</span>
               <span>

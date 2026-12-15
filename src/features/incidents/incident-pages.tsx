@@ -31,10 +31,11 @@ import {
   RequireUser,
   SafetyNotice,
   SeverityBadge,
+  SymptomCheckboxGroups,
 } from "@/components/shared/common";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { ImageUpload } from "@/components/shared/image-upload";
-import { getSymptom, symptoms } from "@/data/knowledge";
+import { getSymptom } from "@/data/knowledge";
 import { useDemo } from "@/features/demo/demo-provider";
 import { displayDate, makeId, matches } from "@/lib/format";
 import { incidentSchema, type IncidentFormValues } from "@/lib/validation";
@@ -375,18 +376,15 @@ function IncidentForm({
         <legend className="form-label" style={{ marginBottom: 10 }}>
           Triệu chứng bạn ghi nhận *
         </legend>
-        <div className="checkbox-list">
-          {symptoms.map((symptom) => (
-            <label key={symptom.id} className="checkbox-option">
-              <input
-                type="checkbox"
-                value={symptom.id}
-                {...register("symptomIds")}
-              />
-              {symptom.title}
-            </label>
-          ))}
-        </div>
+        <SymptomCheckboxGroups
+          renderInput={(symptomId) => (
+            <input
+              type="checkbox"
+              value={symptomId}
+              {...register("symptomIds")}
+            />
+          )}
+        />
         <FieldError message={errors.symptomIds?.message} />
       </fieldset>
       <div className="form-field">

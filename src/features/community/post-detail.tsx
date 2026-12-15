@@ -175,7 +175,7 @@ export function PostDetail({ slug }: { slug: string }) {
                   <strong
                     style={{
                       fontSize: 17,
-                      color: "#90a675",
+                      color: "#356124",
                       whiteSpace: "nowrap",
                     }}
                   >

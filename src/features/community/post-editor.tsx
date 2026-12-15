@@ -19,11 +19,12 @@ import {
   FieldError,
   PageHeading,
   RequireUser,
+  SymptomCheckboxGroups,
 } from "@/components/shared/common";
 import { ImageUpload } from "@/components/shared/image-upload";
 import { symptoms } from "@/data/knowledge";
 import { useDemo } from "@/features/demo/demo-provider";
-import { currency, makeId } from "@/lib/format";
+import { currency, makeId, makePostSlug } from "@/lib/format";
 import { postSchema, type PostFormValues } from "@/lib/validation";
 import type { CommunityPost } from "@/types/domain";
 
@@ -101,7 +102,7 @@ function EditorBody({ slug }: { slug?: string }) {
     const id = existing?.id ?? makeId("post");
     const post: CommunityPost = {
       id,
-      slug: existing?.slug ?? id,
+      slug: existing?.slug ?? makePostSlug(preview.title),
       authorId: user.id,
       ...preview,
       cost: preview.cost === "" ? null : Number(preview.cost),
@@ -192,18 +193,15 @@ function EditorBody({ slug }: { slug?: string }) {
             <legend className="form-label" style={{ marginBottom: 12 }}>
               Triệu chứng ban đầu <span className="required">*</span>
             </legend>
-            <div className="checkbox-list">
-              {symptoms.map((symptom) => (
-                <label className="checkbox-option" key={symptom.id}>
-                  <input
-                    type="checkbox"
-                    value={symptom.id}
-                    {...register("symptomIds")}
-                  />
-                  {symptom.title}
-                </label>
-              ))}
-            </div>
+            <SymptomCheckboxGroups
+              renderInput={(symptomId) => (
+                <input
+                  type="checkbox"
+                  value={symptomId}
+                  {...register("symptomIds")}
+                />
+              )}
+            />
             <FieldError message={errors.symptomIds?.message} />
           </fieldset>
           {[

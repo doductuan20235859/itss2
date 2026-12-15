@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -165,44 +165,51 @@ export function KnowledgeOverview() {
 }
 export function KnowledgeBrowser() {
   const params = useSearchParams();
-  const initialQuery = params.get("q") ?? "";
-  const initialCategory = params.get("category") ?? "all";
-  return (
-    <KnowledgeBrowserContent
-      key={`${initialQuery}::${initialCategory}`}
-      initialQuery={initialQuery}
-      initialCategory={initialCategory}
-    />
-  );
-}
+  const router = useRouter();
+  const pathname = usePathname();
+  const urlQuery = params.get("q") ?? "";
+  const category = params.get("category") ?? "all";
+  const severity = params.get("severity") ?? "all";
+  const parsedPage = Number(params.get("page") ?? "1");
+  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const [queryInput, setQueryInput] = useState(urlQuery);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-function KnowledgeBrowserContent({
-  initialQuery,
-  initialCategory,
-}: {
-  initialQuery: string;
-  initialCategory: string;
-}) {
-  const [query, setQuery] = useState(initialQuery);
-  const [category, setCategory] = useState(initialCategory);
-  const [severity, setSeverity] = useState("all");
-  const [page, setPage] = useState(1);
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    },
+    [],
+  );
+
+  function updateParams(patch: Record<string, string | null>) {
+    const next = new URLSearchParams(params.toString());
+    for (const [key, value] of Object.entries(patch)) {
+      if (!value || value === "all" || (key === "page" && value === "1")) {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
+    }
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
   const filtered = symptoms.filter(
     (symptom) =>
       (category === "all" || symptom.categoryId === category) &&
       (severity === "all" || symptom.severity === severity) &&
       matches(
         `${symptom.title} ${symptom.summary} ${symptom.signs.join(" ")} ${(symptomKeywords[symptom.id] ?? []).join(" ")}`,
-        query,
+        queryInput,
       ),
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / 9));
   const currentPage = Math.min(page, pageCount);
   function reset() {
-    setQuery("");
-    setCategory("all");
-    setSeverity("all");
-    setPage(1);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    setQueryInput("");
+    router.replace(pathname, { scroll: false });
   }
   return (
     <>
@@ -229,10 +236,14 @@ function KnowledgeBrowserContent({
           <input
             aria-label="Tìm triệu chứng"
             placeholder="Ví dụ: đề không lên, phanh kêu, lốp non…"
-            value={query}
+            value={queryInput}
             onChange={(event) => {
-              setQuery(event.target.value);
-              setPage(1);
+              const nextValue = event.target.value;
+              setQueryInput(nextValue);
+              if (debounceRef.current) clearTimeout(debounceRef.current);
+              debounceRef.current = setTimeout(() => {
+                updateParams({ q: nextValue.trim() || null, page: null });
+              }, 200);
             }}
           />
         </label>
@@ -240,8 +251,7 @@ function KnowledgeBrowserContent({
           aria-label="Mức cảnh báo"
           value={severity}
           onChange={(event) => {
-            setSeverity(event.target.value);
-            setPage(1);
+            updateParams({ severity: event.target.value, page: null });
           }}
         >
           <option value="all">Tất cả mức cảnh báo</option>
@@ -254,10 +264,7 @@ function KnowledgeBrowserContent({
         <button
           className={`chip ${category === "all" ? "selected" : ""}`}
           aria-pressed={category === "all"}
-          onClick={() => {
-            setCategory("all");
-            setPage(1);
-          }}
+          onClick={() => updateParams({ category: null, page: null })}
         >
           Tất cả
         </button>
@@ -266,10 +273,7 @@ function KnowledgeBrowserContent({
             key={item.id}
             className={`chip ${category === item.id ? "selected" : ""}`}
             aria-pressed={category === item.id}
-            onClick={() => {
-              setCategory(item.id);
-              setPage(1);
-            }}
+            onClick={() => updateParams({ category: item.id, page: null })}
           >
             {item.name}
           </button>
@@ -292,7 +296,11 @@ function KnowledgeBrowserContent({
                 <SymptomCard key={symptom.id} symptom={symptom} />
               ))}
           </div>
-          <Pagination page={currentPage} total={pageCount} onChange={setPage} />
+          <Pagination
+            page={currentPage}
+            total={pageCount}
+            onChange={(nextPage) => updateParams({ page: String(nextPage) })}
+          />
         </>
       ) : (
         <EmptyState

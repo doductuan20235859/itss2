@@ -59,9 +59,8 @@ export function HomePage() {
             <em>An tâm</em> mỗi hành trình.
           </h1>
           <p>
-            Xe có dấu hiệu lạ? Cùng tìm hiểu nguyên nhân,
-            <br />
-            kiểm tra an toàn và học từ trải nghiệm của nhau.
+            Xe có dấu hiệu lạ? Cùng tìm hiểu nguyên nhân, kiểm tra an toàn và
+            học từ trải nghiệm của nhau.
           </p>
           <form className="hero-search" onSubmit={search} role="search">
             <Search size={16} />

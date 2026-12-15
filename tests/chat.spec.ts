@@ -256,6 +256,20 @@ test("mobile chat, danger card and layout stay usable", async ({ page }) => {
   await page.goto("/assistant");
   await ask(page, "Xe có mùi xăng");
   await expect(page.locator(".chat-safety.danger")).toBeVisible();
+  const dangerVisibleInScroll = await page.evaluate(() => {
+    const scroll = document.querySelector(".chat-scroll")!.getBoundingClientRect();
+    const header = document
+      .querySelector(".chat-message.assistant .chat-safety.danger strong")!
+      .getBoundingClientRect();
+    const danger = document
+      .querySelector(".chat-safety.danger")!
+      .getBoundingClientRect();
+    return (
+      header.top >= scroll.top &&
+      danger.bottom <= scroll.bottom + 4
+    );
+  });
+  expect(dangerVisibleInScroll).toBe(true);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

@@ -34,6 +34,15 @@ export const initials = (name: string) =>
     .join("")
     .toUpperCase();
 export const makeId = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
+export const makePostSlug = (title: string) => {
+  const base = normalize(title)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48)
+    .replace(/-+$/g, "");
+  const suffix = crypto.randomUUID().slice(0, 6);
+  return `post-${base ? `${base}-` : ""}${suffix}`;
+};
 export const safeNext = () => {
   const next = new URLSearchParams(window.location.search).get("next");
   return next?.startsWith("/") && !next.startsWith("//") ? next : "/profile";

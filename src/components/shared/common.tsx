@@ -16,7 +16,7 @@ import {
   CircleDot,
   type LucideIcon,
 } from "lucide-react";
-import { getCategory, severityLabels } from "@/data/knowledge";
+import { categories, getCategory, severityLabels, symptoms } from "@/data/knowledge";
 import { initials } from "@/lib/format";
 import { useDemo } from "@/features/demo/demo-provider";
 import type { CategoryId, DemoUser, SavedType, Severity } from "@/types/domain";
@@ -210,6 +210,29 @@ export function FieldError({ message }: { message?: string }) {
       {message}
     </p>
   ) : null;
+}
+export function SymptomCheckboxGroups({
+  renderInput,
+}: {
+  renderInput: (symptomId: string) => ReactNode;
+}) {
+  return (
+    <div className="symptom-groups">
+      {categories.map((category) => (
+        <div className="symptom-group" key={category.id}>
+          <div className="symptom-group-title">{category.name}</div>
+          {symptoms
+            .filter((symptom) => symptom.categoryId === category.id)
+            .map((symptom) => (
+              <label className="checkbox-option" key={symptom.id}>
+                {renderInput(symptom.id)}
+                {symptom.title}
+              </label>
+            ))}
+        </div>
+      ))}
+    </div>
+  );
 }
 export function SectionTitle({
   title,

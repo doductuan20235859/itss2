@@ -153,6 +153,7 @@
   box-sizing: border-box;
 }
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 105px;
 }
@@ -210,7 +211,7 @@ h1,
 h2,
 h3,
 h4 {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
 }
 h1 {
   font-size: 30px;
@@ -563,18 +564,18 @@ textarea::placeholder {
   color: #d26b45;
 }
 .main-content {
-  padding: 35px 42px 48px;
+  padding: 35px 42px 76px;
   max-width: 1600px;
   margin: 0 auto;
   min-height: calc(100vh - 151px);
 }
 .app-footer {
   border-top: 1px solid var(--border);
-  padding: 22px 42px;
+  padding: 22px 175px 22px 42px;
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
-  color: #9aa18f;
+  font-size: 12px;
+  color: #55644e;
   gap: 12px;
 }
 .footer-dot {
@@ -3632,102 +3633,264 @@ textarea.field-input {
 .detail-tabs button {
   flex: 0 0 auto;
 }
+.cost-disclaimer {
+  margin: 0;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #fdf6ea;
+  border: 1px solid #ead8b8;
+  color: #66491d;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.cost-disclaimer strong {
+  color: #4f3714;
+}
+.symptom-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.symptom-group {
+  background: #fafbf7;
+  border: 1px solid #e5eadc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.symptom-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #35472d;
+  letter-spacing: 0.2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e7ece0;
+}
+.sort-select {
+  font-size: 13px;
+  min-height: 38px;
+  padding: 6px 11px;
+  width: auto;
+}
 .muted {
-  color: #7b8771;
+  color: #4a5944;
+}
+.brand small {
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  margin-top: 8px;
+  color: #55644e;
+}
+.sidebar-label {
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: #55644e;
+  white-space: normal;
 }
 .nav-item {
+  font-size: 14px;
+  color: #4a5944;
+}
+.nav-item.active {
+  color: #b34b25;
+}
+.sidebar-note h3 {
+  font-size: 14px;
+  color: #2c4721;
+}
+.sidebar-note p {
   font-size: 13px;
-  color: #75816e;
+  color: #3d5531;
+}
+.sidebar-note a {
+  font-size: 13px;
+  color: #2c4721;
 }
 .sidebar-profile strong {
-  font-size: 12px;
+  font-size: 14px;
+  color: #26312c;
 }
 .sidebar-profile small {
-  font-size: 9px;
+  font-size: 12px;
+  color: #55644e;
+}
+.avatar {
+  font-size: 13px;
+}
+.avatar.small {
+  font-size: 12px;
 }
 .topbar-page {
-  font-size: 13px;
+  font-size: 15px;
+  color: #26312c;
 }
 .topbar-search input {
-  font-size: 11px;
+  font-size: 14px;
+  color: #26312c;
+}
+.topbar-search button {
+  font-size: 12px;
+  color: #4a5944;
 }
 .experience-pill {
-  font-size: 9px;
+  font-size: 12px;
+  color: #2c4721;
+  font-weight: 600;
+}
+.home-welcome {
+  font-size: 13px;
+  color: #55644e;
+}
+.home-welcome strong {
+  font-size: 16px;
+  color: #26312c;
+}
+.home-welcome > span {
+  font-size: 13px;
+  color: #4a5944;
+}
+.hero-tag {
+  font-size: 12px;
+  color: #854f25;
+  font-weight: 600;
+}
+.hero-copy h1 {
+  letter-spacing: -0.018em;
 }
 .hero-copy > p {
-  font-size: 12px;
-  color: #93816b;
+  font-size: 14px;
+  line-height: 1.75;
+  max-width: 420px;
+  text-wrap: pretty;
+  color: #594635;
 }
 .hero-search input {
-  font-size: 11px;
+  font-size: 14px;
+  color: #26312c;
 }
 .hero-search button {
-  font-size: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #c85229;
 }
 .hero-trending {
-  font-size: 9px;
+  font-size: 12px;
+  color: #6b533b;
+}
+.hero-trending a {
+  color: #6b533b;
+  font-weight: 500;
+}
+.hero-art-label {
+  font-size: 12px;
+  color: #3d5531;
+}
+.hero-art-caption {
+  font-size: 12px;
+  color: #6b533b;
 }
 .section-heading h2 {
-  font-size: 19px;
+  font-size: 20px;
 }
 .section-heading p {
-  font-size: 11px;
-  color: #8a967e;
+  font-size: 13px;
+  color: #4a5944;
 }
 .text-link {
-  font-size: 11px;
+  font-size: 13px;
+  color: #b34b25;
 }
 .quick-card h3 {
-  font-size: 13px;
+  font-size: 15px;
+  color: #26312c;
 }
 .quick-card > p {
-  font-size: 11px;
-  color: #8a967e;
+  font-size: 13px;
+  color: #4a5944;
 }
 .quick-card .status-badge {
-  font-size: 9px;
+  font-size: 12px;
 }
-.status-badge.severity-caution {
-  color: #ac8348;
+.status-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
 }
-.status-badge.severity-danger {
-  color: #b36552;
+.status-badge.severity-caution,
+.status-badge.caution {
+  color: #8a5610;
+  background: #fdf4e4;
 }
-.status-badge.severity-notice {
-  color: #819d6d;
+.status-badge.severity-danger,
+.status-badge.danger {
+  color: #a63522;
+  background: #fcebe8;
+}
+.status-badge.severity-notice,
+.status-badge.notice {
+  color: #3b6630;
+  background: #edf4e8;
 }
 .home-category h3 {
-  font-size: 11px;
+  font-size: 14px;
+  color: #26312c;
 }
 .home-category p {
-  font-size: 9px;
-  color: #929d84;
+  font-size: 12px;
+  color: #55644e;
 }
 .home-tip h3 {
-  font-size: 15px;
+  font-size: 16px;
+  color: #2c4721;
 }
-.home-tip p,
-.community-callout p,
-.side-card p {
-  font-size: 12px;
-  color: #879875;
+.home-tip p {
+  font-size: 13px;
+  color: #3d5531;
 }
-.home-tip a,
-.community-callout .button {
-  font-size: 11px;
+.home-tip a {
+  font-size: 13px;
+  color: #2c4721;
 }
 .home-tip .eyebrow {
-  font-size: 9px;
+  font-size: 12px;
+  color: #486339;
 }
 .community-callout h3 {
-  font-size: 15px;
+  font-size: 16px;
+  color: #4d3a24;
+}
+.community-callout p {
+  font-size: 13px;
+  color: #594635;
+}
+.community-callout .button {
+  font-size: 13px;
+}
+.avatar-stack > span:last-child:not(.avatar) {
+  font-size: 12px;
+  color: #594635;
+}
+.community-banner h2 {
+  color: #2c4721;
+}
+.community-banner p {
+  font-size: 13px;
+  color: #3d5531;
 }
 .side-card h3 {
-  font-size: 15px;
+  font-size: 16px;
+  color: #26312c;
+}
+.side-card p {
+  font-size: 13px;
+  color: #4a5944;
 }
 .side-list > a {
-  font-size: 12px;
-  color: #7c8d6c;
+  font-size: 13px;
+  color: #3d5531;
 }
 .side-list a > span.number-dot,
 .side-list a > span.category-icon {
@@ -3737,112 +3900,177 @@ textarea.field-input {
   flex: 1;
 }
 .home-posts .post-card h3 {
-  font-size: 14px;
+  font-size: 16px;
 }
 .home-posts .post-excerpt {
-  font-size: 11px;
-  color: #8c997d;
+  font-size: 13px;
+  color: #4a5944;
+}
+.home-posts .author-line {
+  font-size: 12px;
 }
 .home-posts .author-line strong {
-  font-size: 10px;
+  font-size: 13px;
 }
 .home-posts .author-line small {
-  font-size: 9px;
+  font-size: 12px;
 }
 .home-posts .post-card-footer {
-  font-size: 10px;
+  font-size: 12px;
 }
 .mini-stats strong {
-  font-size: 23px;
+  font-size: 24px;
+  color: #2c4721;
 }
 .mini-stats span {
-  font-size: 10px;
+  font-size: 12px;
+  color: #55644e;
 }
 .page-heading p {
-  font-size: 13px;
-  color: #849175;
+  font-size: 14px;
+  color: #4a5944;
 }
 .page-heading .button {
-  font-size: 12px;
+  font-size: 13px;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
+  color: #55644e;
+  letter-spacing: 1px;
 }
 .breadcrumb {
-  font-size: 11px;
+  font-size: 13px;
+  color: #55644e;
 }
 .button {
-  font-size: 12px;
+  font-size: 14px;
+  background: #c85229;
+  border-color: #c85229;
+}
+.button:hover {
+  background: #ae431e;
+  border-color: #ae431e;
+}
+.button-secondary {
+  background: #fff;
+  border-color: #cfd7c4;
+  color: #35472d;
 }
 .button-small {
-  font-size: 11px;
+  font-size: 13px;
 }
 .pill {
-  font-size: 10px;
+  font-size: 12px;
+  color: #3d5531;
+}
+.pill.orange {
+  color: #b34b25;
 }
 .demo-badge {
-  font-size: 9px;
+  font-size: 12px;
+  color: #55644e;
 }
 .status-label {
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2c4721;
+}
+.status-label.pending,
+.status-label.open {
+  color: #7d5310;
+}
+.status-label.rejected,
+.status-label.hidden {
+  color: #9e3522;
 }
 .category-card h3 {
-  font-size: 16px;
+  font-size: 17px;
 }
 .category-card p {
-  font-size: 12px;
-  color: #8c997e;
+  font-size: 13px;
+  color: #4a5944;
 }
 .category-card > span:last-child {
-  font-size: 11px;
+  font-size: 13px;
+  color: #b34b25;
+  font-weight: 600;
 }
 .symptom-card h3 {
-  font-size: 16px;
+  font-size: 17px;
 }
 .symptom-card p {
-  font-size: 12px;
-  color: #8a997b;
+  font-size: 13px;
+  color: #4a5944;
 }
 .symptom-card-footer a {
-  font-size: 11px;
+  font-size: 13px;
+  color: #b34b25;
+  font-weight: 600;
 }
 .symptom-card .status-badge {
-  font-size: 10px;
+  font-size: 12px;
 }
 .filter-bar select,
 .filter-bar .search-field input {
-  font-size: 12px;
+  font-size: 14px;
+  color: #26312c;
 }
 .chip {
-  font-size: 11px;
+  font-size: 13px;
+  color: #3d5531;
+}
+.chip.selected {
+  color: #b34b25;
+  font-weight: 600;
 }
 .results-meta {
-  font-size: 12px;
-  color: #8a997a;
+  font-size: 13px;
+  color: #55644e;
+}
+.pagination button {
+  font-size: 13px;
+  color: #3d5531;
 }
 .detail-tabs button {
-  font-size: 12px;
+  font-size: 14px;
+  color: #4a5944;
+}
+.detail-tabs button[aria-selected="true"] {
+  color: #b34b25;
 }
 .detail-hero p {
-  font-size: 13px;
+  font-size: 14px;
+  color: #4a5944;
 }
 .detail-meta {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
+}
+.notice {
+  font-size: 13px;
+  color: #3d5531;
 }
 .notice strong {
-  font-size: 12px;
+  font-size: 14px;
+  color: #2c4721;
 }
 .notice p {
-  font-size: 12px;
-  color: #7c9166;
+  font-size: 13px;
+  color: #3d5531;
+}
+.notice.danger {
+  color: #7d3221;
+}
+.notice.danger strong {
+  color: #8f2917;
 }
 .notice.danger p {
-  color: #aa7c64;
+  color: #7d3221;
 }
 .article-card p,
 .article-section p {
   font-size: 14px;
-  color: #748468;
+  color: #4a5944;
 }
 .article-card h2,
 .article-section h2 {
@@ -3852,151 +4080,201 @@ textarea.field-input {
   font-size: 16px;
 }
 .sign-list li {
-  font-size: 13px;
+  font-size: 14px;
+  color: #4a5944;
 }
 .cause-item h3 {
-  font-size: 15px;
+  font-size: 16px;
 }
 .cause-item p {
-  font-size: 13px;
+  font-size: 14px;
+  color: #4a5944;
 }
 .cause-sign {
-  font-size: 12px;
-  color: #8d9f75;
+  font-size: 13px;
+  color: #3d5531;
 }
 .guide-link h3 {
-  font-size: 14px;
+  font-size: 15px;
 }
 .guide-link p {
-  font-size: 11px;
-  color: #8a9d72;
+  font-size: 13px;
+  color: #4a5944;
 }
 .question-card h3 {
-  font-size: 14px;
+  font-size: 15px;
 }
 .question-card p {
-  font-size: 12px;
-  color: #8b9d72;
+  font-size: 13px;
+  color: #4a5944;
 }
 .cost-table {
-  font-size: 12px;
-}
-.cost-table th {
-  font-size: 11px;
-}
-.cost-table strong {
   font-size: 13px;
 }
+.cost-table th {
+  font-size: 12px;
+  color: #3d5531;
+  font-weight: 600;
+}
+.cost-table td {
+  color: #4a5944;
+}
+.cost-table strong {
+  font-size: 14px;
+  color: #26312c;
+}
 .cost-table p {
-  font-size: 11px;
+  font-size: 12px;
+  color: #4a5944;
 }
 .checklist strong {
-  font-size: 14px;
+  font-size: 15px;
 }
 .checklist p {
   font-size: 13px;
-  color: #819569;
+  color: #4a5944;
 }
 .post-card h3 {
-  font-size: 16px;
+  font-size: 17px;
 }
 .post-excerpt {
+  font-size: 13px;
+  color: #4a5944;
+}
+.author-line {
   font-size: 12px;
-  color: #8a9a79;
 }
 .author-line strong {
-  font-size: 11px;
+  font-size: 13px;
+  color: #26312c;
 }
 .author-line small {
-  font-size: 10px;
+  font-size: 12px;
+  color: #55644e;
 }
 .post-card-footer {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
+}
+.post-card-footer .post-cost {
+  color: #356124;
+  font-weight: 600;
 }
 .post-detail-title {
   font-size: 30px;
 }
 .post-author-meta strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 .post-author-meta p {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
 }
 .lesson-box p {
-  font-size: 13px;
-  color: #7b9262;
+  font-size: 14px;
+  color: #3d5531;
 }
 .lesson-box h3 {
-  font-size: 15px;
+  font-size: 16px;
+  color: #2c4721;
 }
 .comment-content > p {
-  font-size: 13px;
-  color: #7c9267;
+  font-size: 14px;
+  color: #4a5944;
 }
 .comment-meta strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 .comment-meta > span {
-  font-size: 10px;
+  font-size: 12px;
+  color: #55644e;
 }
 .comment-reply,
 .report-button {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
 }
 .form-field > label,
 .form-label {
+  font-size: 13px;
+  color: #35472d;
+}
+.form-field > label > span {
   font-size: 12px;
+  color: #55644e;
 }
 .field-input {
-  font-size: 13px;
+  font-size: 14px;
+  color: #26312c;
 }
 .form-help {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
 }
 .checkbox-option {
-  font-size: 12px;
+  font-size: 13px;
+  color: #35472d;
 }
 .field-error {
-  font-size: 12px;
+  font-size: 13px;
+  color: #a63522;
+}
+.auth-art h2 {
+  color: #2c4721;
+}
+.auth-art p {
+  font-size: 14px;
+  color: #594635;
 }
 .auth-form > .muted {
-  font-size: 12px;
+  font-size: 13px;
+  color: #4a5944;
 }
 .auth-switch {
-  font-size: 12px;
+  font-size: 13px;
+  color: #4a5944;
 }
 .demo-credentials {
-  font-size: 11px;
+  font-size: 12px;
+  color: #3d5531;
 }
 .auth-divider {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
 }
 .profile-header p {
-  font-size: 12px;
+  font-size: 13px;
+  color: #4a5944;
 }
 .profile-tab {
-  font-size: 12px;
+  font-size: 13px;
+  color: #4a5944;
+}
+.profile-tab.active {
+  color: #b34b25;
 }
 .stat-card span,
 .incident-summary p {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
 }
 .incident-card h3 {
   font-size: 16px;
 }
 .incident-card p {
-  font-size: 13px;
-  color: #899d75;
+  font-size: 14px;
+  color: #4a5944;
 }
 .incident-card .incident-meta {
-  font-size: 11px;
+  font-size: 12px;
+  color: #55644e;
 }
 .search-result h3 {
   font-size: 16px;
 }
 .search-result p {
-  font-size: 13px;
-  color: #83976d;
+  font-size: 14px;
+  color: #4a5944;
 }
 .search-section h2 {
   font-size: 20px;
@@ -4005,168 +4283,354 @@ textarea.field-input {
   font-size: 17px;
 }
 .moderation-card p {
+  font-size: 14px;
+  color: #4a5944;
+}
+.empty-state p {
+  font-size: 14px;
+  color: #4a5944;
+}
+.preview-panel p {
+  font-size: 14px;
+  color: #4a5944;
+}
+.upload-box {
   font-size: 13px;
-  color: #8b9d76;
+  color: #3d5531;
+}
+.upload-box input {
+  font-size: 12px;
+}
+.inline-error {
+  font-size: 13px;
+  color: #8f2917;
+}
+.not-found p {
+  font-size: 14px;
+  color: #4a5944;
 }
 @media (max-width: 1050px) {
   .home-category h3 {
-    font-size: 11px;
+    font-size: 14px;
   }
   .home-category p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-copy > p {
+    font-size: 14px;
+  }
+  .hero-art-label {
     font-size: 12px;
   }
   .home-tip h3 {
+    font-size: 16px;
+  }
+  .topbar-search input {
+    font-size: 14px;
+  }
+  .detail-hero .heading-action .button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .detail-hero p {
+    font-size: 14px;
+  }
+  .quick-card h3 {
     font-size: 15px;
+  }
+  .quick-card > p {
+    font-size: 13px;
+  }
+  .home-tip p,
+  .community-callout p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .main-content {
+    padding: 27px 25px 84px;
+  }
+  .app-footer {
+    padding: 19px 25px 84px;
+    font-size: 12px;
+  }
+  .topbar-page {
+    font-size: 14px;
+  }
+  .sidebar-label {
+    font-size: 12px;
+  }
+  .nav-item {
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .symptom-groups {
+    grid-template-columns: 1fr;
+  }
+  .cost-table-wrap {
+    overflow: visible;
+  }
+  .cost-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    font-size: 13px;
+  }
+  .cost-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .cost-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .cost-table tr {
+    display: block;
+    border: 1px solid #dfe6d5;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fbfcf9;
+  }
+  .cost-table td {
+    display: block;
+    min-width: 0;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e6ece0;
+    white-space: normal;
+  }
+  .cost-table td:first-child {
+    min-width: 0;
+    padding-top: 0;
+  }
+  .cost-table td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+    white-space: normal;
+  }
+  .cost-table td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #55644e;
+    margin-bottom: 3px;
   }
 }
 @media (max-width: 560px) {
+  .main-content {
+    padding: 24px 17px 84px;
+  }
+  .app-footer {
+    padding: 18px 17px 84px;
+    font-size: 12px;
+  }
   .nav-item {
-    font-size: 13px;
+    font-size: 14px;
+  }
+  .home-welcome strong {
+    font-size: 14px;
   }
   .hero-copy h1 {
     font-size: 30px;
     max-width: none;
+    letter-spacing: -0.018em;
   }
   .hero-copy > p {
-    font-size: 12px;
+    font-size: 14px;
     max-width: 100%;
   }
   .hero-copy > p br {
     display: none;
   }
+  .hero-tag {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
   .detail-hero .heading-action {
     flex-basis: calc(100% - 56px);
   }
-  .hero-search input {
-    font-size: 10px;
+  .topbar-search input,
+  .hero-search input,
+  .filter-bar select,
+  .filter-bar .search-field input,
+  .field-input,
+  select.field-input,
+  textarea.field-input,
+  .sort-select {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
   }
   .hero-search button {
-    font-size: 9px;
-    padding: 6px 10px;
+    font-size: 13px;
+    padding: 8px 12px;
   }
   .hero-trending {
-    font-size: 8px;
-    gap: 7px;
+    font-size: 12px;
+    gap: 8px;
   }
   .hero-copy {
-    padding: 27px 20px;
+    padding: 24px 18px;
   }
   .hero-art {
     right: -90px;
     opacity: 0.16;
   }
   .section-heading h2 {
-    font-size: 17px;
+    font-size: 18px;
   }
   .section-heading p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .section-heading .text-link {
-    font-size: 9px;
+    font-size: 13px;
+  }
+  .quick-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .quick-card {
+    padding: 16px 18px;
   }
   .quick-card h3 {
-    font-size: 12px;
+    font-size: 15px;
   }
   .quick-card > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .quick-card .status-badge {
-    font-size: 9px;
+    font-size: 12px;
+  }
+  .home-categories {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .home-category {
+    padding: 14px 16px;
+  }
+  .home-category > svg {
+    display: block;
   }
   .home-category h3 {
-    font-size: 10px;
+    font-size: 14px;
   }
   .home-category p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .home-tip h3,
   .community-callout h3 {
-    font-size: 13px;
+    font-size: 15px;
   }
   .home-tip p,
   .community-callout p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .home-tip a,
   .community-callout .button {
-    font-size: 10px;
+    font-size: 13px;
+    padding: 10px 14px;
   }
   .home-tip .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
   .side-list > a {
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-rail {
     display: flex;
     flex-direction: column;
   }
   .home-posts .post-card h3 {
-    font-size: 13px;
+    font-size: 15px;
   }
   .home-posts .post-excerpt {
-    font-size: 11px;
+    font-size: 13px;
   }
   .home-posts .post-card-footer {
-    font-size: 9px;
+    font-size: 12px;
   }
   .home-posts .post-cover {
-    width: 80px;
+    width: 96px;
   }
   .home-posts .post-card-tags .pill {
-    font-size: 8px;
+    font-size: 12px;
+  }
+  .mini-stats > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
   .mini-stats strong {
     font-size: 20px;
   }
   .mini-stats span {
-    font-size: 9px;
+    font-size: 12px;
+    line-height: 1.4;
   }
   .page-heading p {
+    font-size: 13px;
+  }
+  .page-heading .button,
+  .filter-bar .button,
+  .post-actions .button {
+    font-size: 13px;
+    padding: 9px 14px;
+    min-height: 38px;
+  }
+  .eyebrow {
     font-size: 12px;
   }
   .breadcrumb {
-    font-size: 10px;
+    font-size: 12px;
   }
   .chip {
-    font-size: 11px;
+    font-size: 13px;
+    padding: 7px 12px;
   }
   .results-meta {
-    font-size: 11px;
+    font-size: 13px;
   }
-  .filter-bar select,
-  .filter-bar .search-field input {
-    font-size: 11px;
+  .detail-meta {
+    font-size: 12px;
   }
   .detail-tabs button {
-    font-size: 11px;
-    padding: 8px 10px;
+    font-size: 13px;
+    padding: 8px 12px;
   }
   .article-card p,
   .article-section p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .article-card h2,
   .article-section h2 {
     font-size: 18px;
   }
   .cause-item p {
+    font-size: 13px;
+  }
+  .cause-sign {
     font-size: 12px;
   }
+  .notice {
+    font-size: 13px;
+  }
+  .notice strong {
+    font-size: 13px;
+  }
   .notice p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .checkbox-option {
-    font-size: 11px;
+    font-size: 13px;
   }
   .form-field > label,
   .form-label {
-    font-size: 12px;
-  }
-  .field-input {
     font-size: 13px;
   }
   .auth-form h1 {
@@ -4179,58 +4643,68 @@ textarea.field-input {
     font-size: 16px;
   }
   .post-excerpt {
-    font-size: 12px;
+    font-size: 13px;
   }
   .post-card-footer {
-    font-size: 10px;
+    font-size: 12px;
   }
   .guide-link h3 {
-    font-size: 13px;
-  }
-  .guide-link p {
-    font-size: 11px;
-  }
-  .side-card p {
-    font-size: 12px;
-  }
-  .question-card h3 {
-    font-size: 13px;
-  }
-  .question-card p {
-    font-size: 12px;
-  }
-  .incident-card h3 {
     font-size: 14px;
   }
-  .incident-card p {
+  .guide-link p {
     font-size: 12px;
   }
+  .side-card p {
+    font-size: 13px;
+  }
+  .question-card h3 {
+    font-size: 14px;
+  }
+  .question-card p {
+    font-size: 13px;
+  }
+  .incident-card h3 {
+    font-size: 15px;
+  }
+  .incident-card p {
+    font-size: 13px;
+  }
   .incident-card .incident-meta {
-    font-size: 10px;
+    font-size: 12px;
   }
   .stat-card span,
   .incident-summary p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .profile-tab {
-    font-size: 11px;
+    font-size: 13px;
   }
   .profile-header p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .post-author-meta p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .comment-content > p {
+    font-size: 13px;
+  }
+  .comment-reply,
+  .report-button {
     font-size: 12px;
   }
   .search-result h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
   .search-result p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .search-section h2 {
     font-size: 18px;
+  }
+  .community-banner h2 {
+    font-size: 15px;
+  }
+  .community-banner p {
+    font-size: 13px;
   }
 }

@@ -76,7 +76,8 @@ export function AssistantPage() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   const requestLock = useRef(false);
-  const bottom = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const latestMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const contextToken = useRef("");
   const storageKey = `${CHAT_STORAGE_PREFIX}.${user?.id ?? "guest"}`;
@@ -160,13 +161,26 @@ export function AssistantPage() {
     [],
   );
   useEffect(() => {
-    bottom.current?.scrollIntoView({
-      block: "nearest",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }, [active?.messages.length, pending, error]);
+    const scrollEl = scrollRef.current;
+    if (!scrollEl) return;
+    const behavior: ScrollBehavior = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+      ? "instant"
+      : "smooth";
+    if (pending || error) {
+      scrollEl.scrollTo({ top: scrollEl.scrollHeight, behavior });
+      return;
+    }
+    const lastMessage = active?.messages.at(-1);
+    if (!lastMessage) return;
+    if (lastMessage.role === "assistant" && latestMessageRef.current) {
+      const top = Math.max(0, latestMessageRef.current.offsetTop - 16);
+      scrollEl.scrollTo({ top, behavior });
+      return;
+    }
+    scrollEl.scrollTo({ top: scrollEl.scrollHeight, behavior });
+  }, [active?.messages, pending, error]);
   function updateSession(
     id: string,
     transform: (session: ChatSession) => ChatSession,
@@ -449,7 +463,7 @@ export function AssistantPage() {
               </button>
             </div>
           )}
-          <div className="chat-scroll">
+          <div className="chat-scroll" ref={scrollRef} style={{ position: "relative" }}>
             {!initialized ? (
               <div className="chat-loading" role="status">
                 <LoaderCircle size={22} className="chat-spinner" />
@@ -492,8 +506,16 @@ export function AssistantPage() {
                 aria-relevant="additions"
                 aria-label="Tin nhắn"
               >
-                {active.messages.map((m) => (
-                  <div className={`chat-message ${m.role}`} key={m.id}>
+                {active.messages.map((m, index) => (
+                  <div
+                    className={`chat-message ${m.role}`}
+                    key={m.id}
+                    ref={
+                      index === active.messages.length - 1
+                        ? latestMessageRef
+                        : undefined
+                    }
+                  >
                     <span className="chat-message-avatar">
                       {m.role === "user" ? (
                         <UserRound size={18} />
@@ -569,7 +591,6 @@ export function AssistantPage() {
                 </div>
               </div>
             )}
-            <div ref={bottom} />
           </div>
           <form className="chat-composer" onSubmit={submit}>
             <div className="chat-composer-top">
