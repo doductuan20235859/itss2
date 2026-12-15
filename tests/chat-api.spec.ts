@@ -4,6 +4,7 @@ import { POST } from "../src/app/api/chat/route";
 const originalFetch = globalThis.fetch;
 const originalKey = process.env.GEMINI_API_KEY;
 const originalModel = process.env.GEMINI_MODEL;
+const originalRequireOrigin = process.env.CHAT_REQUIRE_ORIGIN;
 const generated = {
   reply: "Nguồn điện là một khả năng cần kiểm tra trực tiếp.",
   risk: "notice",
@@ -33,6 +34,8 @@ test.afterEach(() => {
   else process.env.GEMINI_API_KEY = originalKey;
   if (originalModel === undefined) delete process.env.GEMINI_MODEL;
   else process.env.GEMINI_MODEL = originalModel;
+  if (originalRequireOrigin === undefined) delete process.env.CHAT_REQUIRE_ORIGIN;
+  else process.env.CHAT_REQUIRE_ORIGIN = originalRequireOrigin;
 });
 test("server grounds requests and discards fabricated citations", async () => {
   let sent: Record<string, unknown> | undefined;
@@ -118,11 +121,61 @@ test("same-origin browser requests work behind Next's internal hostname", async 
   expect((await response.json()).risk).toBe("danger");
 });
 test("per-instance abuse guard returns retry-after at the request limit", async () => {
-  for (let i = 0; i < 15; i++)
+  for (let i = 0; i < 40; i++)
     expect(
       (await POST(request("Đặt thợ sửa xe", "limited-test-ip"))).status,
     ).toBe(200);
   const limited = await POST(request("Đặt thợ sửa xe", "limited-test-ip"));
   expect(limited.status).toBe(429);
   expect(Number(limited.headers.get("Retry-After"))).toBeGreaterThan(0);
+});
+test("x-forwarded-for spoofing is blocked and bucket overflow evicts LRU without 503 DoS", async () => {
+  for (let i = 0; i < 40; i++) {
+    const res = await POST(
+      request("Đặt thợ sửa xe", `10.0.0.${i + 1}, 198.51.100.77`),
+    );
+    expect(res.status).toBe(200);
+  }
+  const spoofedBlocked = await POST(
+    request("Đặt thợ sửa xe", "203.0.113.99, 198.51.100.77"),
+  );
+  expect(spoofedBlocked.status).toBe(429);
+
+  for (let i = 0; i < 5010; i++) {
+    const res = await POST(request("Đặt thợ sửa xe", `172.16.${i >> 8}.${i & 255}`));
+    expect(res.status).toBe(200);
+  }
+  const legitimate = await POST(request("Đặt thợ sửa xe", "192.0.2.250"));
+  expect(legitimate.status).toBe(200);
+});
+test("origin/referer/sec-fetch-site guards block cross-site and unauthenticated scripts when enforced", async () => {
+  const crossFetch = await POST(
+    new Request("http://localhost:3000/api/chat", {
+      method: "POST",
+      headers: {
+        host: "localhost:3000",
+        "sec-fetch-site": "cross-site",
+        "x-forwarded-for": "sec-fetch-test",
+      },
+      body: JSON.stringify({ messages: [{ role: "user", text: "Xe mất phanh" }] }),
+    }),
+  );
+  expect(crossFetch.status).toBe(403);
+
+  const badReferer = await POST(
+    new Request("http://localhost:3000/api/chat", {
+      method: "POST",
+      headers: {
+        host: "localhost:3000",
+        referer: "https://evil.example/attack",
+        "x-forwarded-for": "bad-referer-test",
+      },
+      body: JSON.stringify({ messages: [{ role: "user", text: "Xe mất phanh" }] }),
+    }),
+  );
+  expect(badReferer.status).toBe(403);
+
+  process.env.CHAT_REQUIRE_ORIGIN = "1";
+  const missingOrigin = await POST(request("Xe mất phanh", "missing-origin-test"));
+  expect(missingOrigin.status).toBe(403);
 });

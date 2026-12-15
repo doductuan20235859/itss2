@@ -14,27 +14,58 @@ import { normalize } from "@/lib/format";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
+const MAX_BUCKETS = 5000;
+const RATE_WINDOW_MS = 60000;
+const RATE_LIMIT = 40;
 const buckets = new Map<string, { count: number; reset: number }>();
+
 function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
   return Response.json(body, {
     status,
     headers: { "Cache-Control": "no-store", ...extra },
   });
 }
-export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (origin) {
-    try {
-      const source = new URL(origin);
-      // Next's internal URL can use localhost behind a reverse proxy. The Host
-      // header is the host the browser actually addressed, including its port.
-      const host = request.headers.get("host") || new URL(request.url).host;
-      if (!["http:", "https:"].includes(source.protocol) || source.host !== host)
-        return json({ error: "Nguồn gửi yêu cầu không hợp lệ." }, 403);
-    } catch {
-      return json({ error: "Nguồn gửi yêu cầu không hợp lệ." }, 403);
-    }
+
+function isSameHostUrl(rawUrl: string, host: string) {
+  try {
+    const source = new URL(rawUrl);
+    return ["http:", "https:"].includes(source.protocol) && source.host === host;
+  } catch {
+    return false;
   }
+}
+
+function checkRequestOrigin(request: Request) {
+  const secFetchSite = request.headers.get("sec-fetch-site");
+  if (secFetchSite && !["same-origin", "none"].includes(secFetchSite))
+    return false;
+
+  // Next's internal URL can use localhost behind a reverse proxy. The Host
+  // header is the host the browser actually addressed, including its port.
+  const host = request.headers.get("host") || new URL(request.url).host;
+  const origin = request.headers.get("origin");
+  if (origin) return isSameHostUrl(origin, host);
+
+  const referer = request.headers.get("referer");
+  if (referer) return isSameHostUrl(referer, host);
+
+  if (process.env.VERCEL === "1" || process.env.CHAT_REQUIRE_ORIGIN === "1")
+    return false;
+  return true;
+}
+
+function resolveClientIp(request: Request) {
+  return (
+    request.headers.get("x-vercel-forwarded-for")?.split(",").at(-1)?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ||
+    "local"
+  );
+}
+
+export async function POST(request: Request) {
+  if (!checkRequestOrigin(request))
+    return json({ error: "Nguồn gửi yêu cầu không hợp lệ." }, 403);
   if (Number(request.headers.get("content-length") || 0) > 64000)
     return json({ error: "Nội dung hội thoại quá dài." }, 413);
   let input;
@@ -53,25 +84,30 @@ export async function POST(request: Request) {
     return json({ error: "Không đọc được câu hỏi. Hãy thử gửi lại." }, 400);
   }
   const ip = createHash("sha256")
-    .update(
-      request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local",
-    )
+    .update(resolveClientIp(request))
     .digest("hex")
     .slice(0, 16);
   const now = Date.now();
   for (const [key, value] of buckets)
     if (value.reset < now) buckets.delete(key);
-  const bucket = buckets.get(ip) || { count: 0, reset: now + 60000 };
-  if (bucket.count >= 15)
-    return json(
-      { error: "Bạn đã hỏi khá nhanh. Hãy chờ một phút rồi gửi tiếp." },
-      429,
-      { "Retry-After": String(Math.ceil((bucket.reset - now) / 1000)) },
-    );
-  if (buckets.size > 5000)
-    return json({ error: "Trợ lý đang bận. Hãy thử lại sau ít phút." }, 503);
-  bucket.count++;
-  buckets.set(ip, bucket);
+  const existing = buckets.get(ip);
+  if (existing) {
+    if (existing.count >= RATE_LIMIT)
+      return json(
+        { error: "Bạn đã hỏi khá nhanh. Hãy chờ một phút rồi gửi tiếp." },
+        429,
+        { "Retry-After": String(Math.ceil((existing.reset - now) / 1000)) },
+      );
+    buckets.delete(ip);
+    existing.count++;
+    buckets.set(ip, existing);
+  } else {
+    if (buckets.size >= MAX_BUCKETS) {
+      const oldest = buckets.keys().next().value;
+      if (oldest !== undefined) buckets.delete(oldest);
+    }
+    buckets.set(ip, { count: 1, reset: now + RATE_WINDOW_MS });
+  }
   const latest = input.messages.at(-1)!.text;
   const userHistory = input.messages
     .filter((m) => m.role === "user")
