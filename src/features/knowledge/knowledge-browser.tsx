@@ -163,37 +163,114 @@ export function KnowledgeOverview() {
     </>
   );
 }
+type KnowledgeFilters = {
+  q: string;
+  category: string;
+  severity: string;
+  page: number;
+};
+
+const DEFAULT_KNOWLEDGE_FILTERS: KnowledgeFilters = {
+  q: "",
+  category: "all",
+  severity: "all",
+  page: 1,
+};
+
+function parseKnowledgeFilters(
+  params: Pick<URLSearchParams, "get">,
+): KnowledgeFilters {
+  const parsedPage = Number(params.get("page") ?? "1");
+  return {
+    q: params.get("q") ?? "",
+    category: params.get("category") ?? "all",
+    severity: params.get("severity") ?? "all",
+    page:
+      Number.isFinite(parsedPage) && parsedPage > 0
+        ? Math.floor(parsedPage)
+        : 1,
+  };
+}
+
+function serializeKnowledgeFilters(filters: KnowledgeFilters): string {
+  const next = new URLSearchParams();
+  const trimmedQ = filters.q.trim();
+  if (trimmedQ) next.set("q", trimmedQ);
+  if (filters.category !== "all") next.set("category", filters.category);
+  if (filters.severity !== "all") next.set("severity", filters.severity);
+  if (filters.page > 1) next.set("page", String(filters.page));
+  return next.toString();
+}
+
 export function KnowledgeBrowser() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const urlQuery = params.get("q") ?? "";
-  const category = params.get("category") ?? "all";
-  const severity = params.get("severity") ?? "all";
-  const parsedPage = Number(params.get("page") ?? "1");
-  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
-  const [queryInput, setQueryInput] = useState(urlQuery);
+  const canonicalUrlQs = serializeKnowledgeFilters(parseKnowledgeFilters(params));
+  const [filters, setFilters] = useState<KnowledgeFilters>(() =>
+    parseKnowledgeFilters(params),
+  );
+  const [lastUrlQs, setLastUrlQs] = useState(canonicalUrlQs);
+  const [pendingUrlQs, setPendingUrlQs] = useState<string | null>(null);
+  const filtersRef = useRef(filters);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingClearRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    filtersRef.current = filters;
+  }, [filters]);
 
   useEffect(
     () => () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
+      if (pendingClearRef.current) clearTimeout(pendingClearRef.current);
     },
     [],
   );
 
-  function updateParams(patch: Record<string, string | null>) {
-    const next = new URLSearchParams(params.toString());
-    for (const [key, value] of Object.entries(patch)) {
-      if (!value || value === "all" || (key === "page" && value === "1")) {
-        next.delete(key);
-      } else {
-        next.set(key, value);
-      }
+  if (canonicalUrlQs !== lastUrlQs) {
+    setLastUrlQs(canonicalUrlQs);
+    if (pendingUrlQs === null) {
+      setFilters(parseKnowledgeFilters(params));
+    } else if (canonicalUrlQs === pendingUrlQs) {
+      setPendingUrlQs(null);
     }
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
+
+  function commitFilters(next: KnowledgeFilters, syncUrl = true) {
+    filtersRef.current = next;
+    setFilters(next);
+    if (!syncUrl) return;
+    const nextQs = serializeKnowledgeFilters(next);
+    if (pendingUrlQs !== null || nextQs !== canonicalUrlQs) {
+      setPendingUrlQs(nextQs);
+      if (pendingClearRef.current) clearTimeout(pendingClearRef.current);
+      pendingClearRef.current = setTimeout(() => {
+        setPendingUrlQs(null);
+      }, 600);
+    }
+    router.replace(nextQs ? `${pathname}?${nextQs}` : pathname, {
+      scroll: false,
+    });
+  }
+
+  function applyPatch(patch: Partial<KnowledgeFilters>) {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+      debounceRef.current = null;
+    }
+    commitFilters({ ...filtersRef.current, ...patch }, true);
+  }
+
+  function reset() {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+      debounceRef.current = null;
+    }
+    commitFilters(DEFAULT_KNOWLEDGE_FILTERS, true);
+  }
+
+  const { q, category, severity, page } = filters;
 
   const filtered = symptoms.filter(
     (symptom) =>
@@ -201,16 +278,11 @@ export function KnowledgeBrowser() {
       (severity === "all" || symptom.severity === severity) &&
       matches(
         `${symptom.title} ${symptom.summary} ${symptom.signs.join(" ")} ${(symptomKeywords[symptom.id] ?? []).join(" ")}`,
-        queryInput,
+        q,
       ),
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / 9));
   const currentPage = Math.min(page, pageCount);
-  function reset() {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    setQueryInput("");
-    router.replace(pathname, { scroll: false });
-  }
   return (
     <>
       <Breadcrumb
@@ -236,13 +308,17 @@ export function KnowledgeBrowser() {
           <input
             aria-label="Tìm triệu chứng"
             placeholder="Ví dụ: đề không lên, phanh kêu, lốp non…"
-            value={queryInput}
+            value={q}
             onChange={(event) => {
               const nextValue = event.target.value;
-              setQueryInput(nextValue);
+              commitFilters(
+                { ...filtersRef.current, q: nextValue, page: 1 },
+                false,
+              );
               if (debounceRef.current) clearTimeout(debounceRef.current);
               debounceRef.current = setTimeout(() => {
-                updateParams({ q: nextValue.trim() || null, page: null });
+                debounceRef.current = null;
+                commitFilters(filtersRef.current, true);
               }, 200);
             }}
           />
@@ -251,7 +327,7 @@ export function KnowledgeBrowser() {
           aria-label="Mức cảnh báo"
           value={severity}
           onChange={(event) => {
-            updateParams({ severity: event.target.value, page: null });
+            applyPatch({ severity: event.target.value, page: 1 });
           }}
         >
           <option value="all">Tất cả mức cảnh báo</option>
@@ -264,7 +340,7 @@ export function KnowledgeBrowser() {
         <button
           className={`chip ${category === "all" ? "selected" : ""}`}
           aria-pressed={category === "all"}
-          onClick={() => updateParams({ category: null, page: null })}
+          onClick={() => applyPatch({ category: "all", page: 1 })}
         >
           Tất cả
         </button>
@@ -273,7 +349,7 @@ export function KnowledgeBrowser() {
             key={item.id}
             className={`chip ${category === item.id ? "selected" : ""}`}
             aria-pressed={category === item.id}
-            onClick={() => updateParams({ category: item.id, page: null })}
+            onClick={() => applyPatch({ category: item.id, page: 1 })}
           >
             {item.name}
           </button>
@@ -299,7 +375,7 @@ export function KnowledgeBrowser() {
           <Pagination
             page={currentPage}
             total={pageCount}
-            onChange={(nextPage) => updateParams({ page: String(nextPage) })}
+            onChange={(nextPage) => applyPatch({ page: nextPage })}
           />
         </>
       ) : (

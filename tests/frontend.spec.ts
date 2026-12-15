@@ -148,6 +148,7 @@ test("community filtering, sorting and pagination use actual data", async ({
   await page
     .getByRole("combobox", { name: "Sắp xếp bài viết" })
     .selectOption("helpful");
+  await expect(page).toHaveURL(/\/community\?sort=helpful$/);
   await expect(page.locator(".post-card").first()).toContainText(
     "Lốp sau cứ non hơi",
   );
@@ -539,11 +540,10 @@ test("URL filter sync, browser back preservation, and mobile typography floors",
 }) => {
   await page.goto("/symptoms");
   await page.getByRole("button", { name: "Lốp & bánh xe", exact: true }).click();
-  await expect(page).toHaveURL(/\/symptoms\?category=tires/);
   await page
     .getByRole("combobox", { name: "Mức cảnh báo" })
     .selectOption("danger");
-  await expect(page).toHaveURL(/severity=danger/);
+  await expect(page).toHaveURL(/\/symptoms\?category=tires&severity=danger$/);
   await page.getByRole("link", { name: /Xe bị đảo/ }).first().click();
   await expect(page).toHaveURL(/\/symptoms\/xe-bi-dao$/);
   await page.goBack();
