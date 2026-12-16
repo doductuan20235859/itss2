@@ -553,6 +553,16 @@ test("URL filter sync, browser back preservation, and mobile typography floors",
   await page.getByRole("button", { name: "Xóa bộ lọc", exact: true }).click();
   await expect(page).toHaveURL(/\/symptoms$/);
 
+  await page.goto("/incidents?symptom=kho-khoi-dong");
+  await page.getByRole("link", { name: "Đăng nhập demo" }).click();
+  await page
+    .getByRole("button", { name: "Dùng tài khoản sinh viên", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/incidents\?symptom=kho-khoi-dong$/);
+  await expect(
+    page.getByRole("dialog", { name: "Ghi lại một sự cố" }),
+  ).toBeVisible();
+
   await page.goto("/search?q=phanh");
   await expect(
     page.getByRole("textbox", { name: "Tìm kiếm toàn bộ nội dung", exact: true }),

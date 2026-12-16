@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   Bookmark,
   ChevronRight,
@@ -20,7 +20,7 @@ import { categories, getCategory, severityLabels, symptoms } from "@/data/knowle
 import { initials } from "@/lib/format";
 import { useDemo } from "@/features/demo/demo-provider";
 import type { CategoryId, DemoUser, SavedType, Severity } from "@/types/domain";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 export const categoryIcons: Record<CategoryId, LucideIcon> = {
   engine: Wrench,
@@ -182,6 +182,19 @@ export function SafetyNotice({
     </div>
   );
 }
+function LoginRedirectLink({ pathname }: { pathname: string }) {
+  const searchParams = useSearchParams();
+  const qs = searchParams.toString();
+  const target = qs ? `${pathname}?${qs}` : pathname;
+  return (
+    <Link
+      href={`/login?next=${encodeURIComponent(target)}`}
+      className="button"
+    >
+      Đăng nhập demo <ChevronRight size={16} />
+    </Link>
+  );
+}
 export function RequireUser({ children }: { children: ReactNode }) {
   const { user, ready } = useDemo();
   const pathname = usePathname();
@@ -193,12 +206,18 @@ export function RequireUser({ children }: { children: ReactNode }) {
         title="Góc riêng cho chiếc xe của bạn"
         description="Đăng nhập demo để ghi nhận sự cố, lưu nội dung và quản lý những chia sẻ của mình."
         action={
-          <Link
-            href={`/login?next=${encodeURIComponent(pathname)}`}
-            className="button"
+          <Suspense
+            fallback={
+              <Link
+                href={`/login?next=${encodeURIComponent(pathname)}`}
+                className="button"
+              >
+                Đăng nhập demo <ChevronRight size={16} />
+              </Link>
+            }
           >
-            Đăng nhập demo <ChevronRight size={16} />
-          </Link>
+            <LoginRedirectLink pathname={pathname} />
+          </Suspense>
         }
       />
     );
