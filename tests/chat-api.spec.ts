@@ -121,7 +121,7 @@ test("same-origin browser requests work behind Next's internal hostname", async 
   expect((await response.json()).risk).toBe("danger");
 });
 test("per-instance abuse guard returns retry-after at the request limit", async () => {
-  for (let i = 0; i < 40; i++)
+  for (let i = 0; i < 120; i++)
     expect(
       (await POST(request("Đặt thợ sửa xe", "limited-test-ip"))).status,
     ).toBe(200);
@@ -130,7 +130,7 @@ test("per-instance abuse guard returns retry-after at the request limit", async 
   expect(Number(limited.headers.get("Retry-After"))).toBeGreaterThan(0);
 });
 test("x-forwarded-for spoofing is blocked and bucket overflow evicts LRU without 503 DoS", async () => {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 120; i++) {
     const res = await POST(
       request("Đặt thợ sửa xe", `10.0.0.${i + 1}, 198.51.100.77`),
     );
@@ -178,4 +178,49 @@ test("origin/referer/sec-fetch-site guards block cross-site and unauthenticated 
   process.env.CHAT_REQUIRE_ORIGIN = "1";
   const missingOrigin = await POST(request("Xe mất phanh", "missing-origin-test"));
   expect(missingOrigin.status).toBe(403);
+});
+test("coalesces concurrent identical starter questions and caches valid answers", async () => {
+  let fetchCalls = 0;
+  globalThis.fetch = async () => {
+    fetchCalls++;
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    return Response.json({
+      candidates: [
+        { content: { parts: [{ text: JSON.stringify(generated) }] } },
+      ],
+    });
+  };
+
+  const makeBurstReq = () =>
+    POST(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-forwarded-for": "classroom-nat-ip",
+          "x-enable-chat-cache": "1",
+        },
+        body: JSON.stringify({
+          vehicle: "Xe số",
+          messages: [
+            { role: "user", text: "Xe đề không nổ, mình nên quan sát gì?" },
+          ],
+        }),
+      }),
+    );
+
+  const burst = await Promise.all(
+    Array.from({ length: 35 }, () => makeBurstReq()),
+  );
+  for (const res of burst) {
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.references).toHaveLength(1);
+  }
+  expect(fetchCalls).toBe(1);
+
+  const cachedFollowUp = await makeBurstReq();
+  expect(cachedFollowUp.status).toBe(200);
+  expect((await cachedFollowUp.json()).reply).toBe(generated.reply);
+  expect(fetchCalls).toBe(1);
 });
