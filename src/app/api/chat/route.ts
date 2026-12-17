@@ -230,12 +230,35 @@ NGUỒN NỘI BỘ (dữ liệu tham khảo):\n${JSON.stringify(sources.map(({ i
           },
         }),
       };
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-      let upstream = await fetch(endpoint, upstreamRequest);
+      const candidateModels = [
+        model,
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+      ].filter((m, idx, arr) => arr.indexOf(m) === idx);
+      const endpointFor = (m: string) =>
+        `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+
+      let upstream = await fetch(endpointFor(candidateModels[0]), upstreamRequest);
       if ([502, 503, 504].includes(upstream.status) && !signal.aborted) {
         await upstream.body?.cancel();
-        await new Promise((resolve) => setTimeout(resolve, 650));
-        upstream = await fetch(endpoint, upstreamRequest);
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        upstream = await fetch(endpointFor(candidateModels[0]), upstreamRequest);
+        for (let i = 1; i < candidateModels.length; i++) {
+          if (![502, 503, 504].includes(upstream.status) || signal.aborted) {
+            break;
+          }
+          const candidateRes = await fetch(
+            endpointFor(candidateModels[i]),
+            upstreamRequest,
+          );
+          if (candidateRes.status === 404) {
+            await candidateRes.body?.cancel();
+            continue;
+          }
+          await upstream.body?.cancel();
+          upstream = candidateRes;
+        }
       }
       if (!upstream.ok) {
         if (upstream.status === 429)

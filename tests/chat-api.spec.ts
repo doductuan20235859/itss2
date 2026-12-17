@@ -224,3 +224,30 @@ test("coalesces concurrent identical starter questions and caches valid answers"
   expect((await cachedFollowUp.json()).reply).toBe(generated.reply);
   expect(fetchCalls).toBe(1);
 });
+test("falls back to secondary Gemini model when primary model returns 503 overloaded", async () => {
+  const seenUrls: string[] = [];
+  globalThis.fetch = async (url) => {
+    const target = String(url);
+    seenUrls.push(target);
+    if (seenUrls.length <= 2) {
+      return Response.json(
+        { error: { message: "overloaded" } },
+        { status: 503 },
+      );
+    }
+    return Response.json({
+      candidates: [
+        { content: { parts: [{ text: JSON.stringify(generated) }] } },
+      ],
+    });
+  };
+
+  const res = await POST(request("Xe khó khởi động", "fallback-503-ip"));
+  expect(res.status).toBe(200);
+  const body = await res.json();
+  expect(body.reply).toBe(generated.reply);
+  expect(seenUrls).toHaveLength(3);
+  expect(seenUrls[0]).toContain("gemini-3.5-flash-lite");
+  expect(seenUrls[1]).toContain("gemini-3.5-flash-lite");
+  expect(seenUrls[2]).toContain("gemini-2.5-flash-lite");
+});

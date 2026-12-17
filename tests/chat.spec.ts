@@ -74,6 +74,10 @@ test("retrieval handles unaccented queries, context, and valid sources", () => {
   expect(xeSo.length).toBeGreaterThan(0);
   const shortDe = retrieveKnowledge("xe kho de");
   expect(shortDe[0].id).not.toBe("symptom:den-khong-sang");
+  const demoQuery = retrieveKnowledge(
+    "Sáng nay xe số của mình khó khởi động, máy quay chậm, đèn hơi yếu",
+  );
+  expect(demoQuery[0].id).toBe("symptom:kho-khoi-dong");
   const contextual = retrieveKnowledge("giai thich them", {
     kind: "symptom",
     id: "kho-khoi-dong",

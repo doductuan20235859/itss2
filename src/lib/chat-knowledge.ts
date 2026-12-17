@@ -8,6 +8,7 @@ const aliases: [RegExp, string][] = [
     /de khong (no|len)|khong de|de mai|tach tach|khong khoi dong/g,
     " de khong len kho khoi dong ac quy ",
   ],
+  [/kho (no|de)|de (cham|quay cham|yeu)/g, " kho khoi dong ac quy bugi "],
   [/het binh|binh yeu/g, " ac quy yeu "],
   [/thang|thang xe/g, " phanh "],
   [/vo xe|banh xe|xep lop|non hoi/g, " lop banh ap suat "],
